@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vs Music - Christmas Edition</title>
+  <style>
+    :root {
+      --bg: #0b0f0d;
+      --surface: #151c18;
+      --surface-hover: #202b25;
+      --accent: #1DB954;
+      --xmas-red: #e63946;
+      --xmas-gold: #ffd166;
+      --text: #ffffff;
+      --muted: #a7b3ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at top, #1b2d22 0%, var(--bg) 45%);
+      color: var(--text);
+      padding-bottom: 145px;
+      min-height: 100vh;
+    }
+
+    /* Subtle Falling Snow */
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
+    }
+    .flake {
+      position: absolute; top: -10px; color: rgba(255,255,255,0.65); font-size: 12px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Top Powered-By Banner */
+    .powered-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(90deg, #9b1d26, #c1121f, #9b1d26);
+      padding: 6px 12px; font-size: 12px; font-weight: 700; color: #fff;
+      letter-spacing: 0.3px; position: relative; z-index: 25;
+    }
+    .powered-bar img {
+      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid var(--xmas-gold);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,15,13,0.94); backdrop-filter: blur(12px);
+      padding: 12px 16px; border-bottom: 1px solid #223027;
+    }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .logo-wrap {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .vs-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--xmas-red), #1DB954);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 17px; color: #fff;
+      box-shadow: 0 4px 12px rgba(29,185,84,0.35);
+      position: relative;
+    }
+    .vs-logo .tree-badge {
+      position: absolute; top: -7px; right: -7px; font-size: 15px;
+    }
+    .brand-text h1 {
+      font-size: 20px; font-weight: 800; color: #fff; line-height: 1.1;
+    }
+    .brand-text small {
+      font-size: 10px; color: var(--xmas-gold); font-weight: 700; letter-spacing: 0.6px;
+    }
+    .xmas-pill {
+      font-size: 11px; font-weight: 700; background: rgba(255,209,102,0.15);
+      color: var(--xmas-gold); border: 1px solid rgba(255,209,102,0.4);
+      padding: 4px 9px; border-radius: 14px;
+    }
+
+    .search-box { display: flex; gap: 8px; }
+    .search-box input {
+      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid #2a3a30;
+      background: #1b241f; color: #fff; font-size: 14px; outline: none;
+    }
+    .search-box button {
+      background: var(--accent); color: #000; font-weight: 800;
+      border: none; border-radius: 24px; padding: 0 18px; cursor: pointer;
+    }
+
+    /* Upload Card */
+    .upload-card {
+      margin: 12px 16px 6px; padding: 13px 14px; border-radius: 12px;
+      background: linear-gradient(135deg, #1b3124, #141a17);
+      border: 1px dashed var(--accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: relative; z-index: 10;
+    }
+    .upload-card p { font-size: 13px; color: #fff; }
+    .upload-card small { color: var(--muted); font-size: 11px; }
+    .upload-btn {
+      background: var(--accent); color: #000; border: none; font-weight: 700;
+      padding: 8px 13px; border-radius: 18px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Category Pills */
+    .chips {
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 4px; scrollbar-width: none;
+      position: relative; z-index: 10;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: #1d2721; color: #fff; padding: 7px 14px;
+      border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; border: 1px solid #28362e;
+    }
+    .chip.active { background: var(--xmas-red); color: #fff; font-weight: 700; border-color: var(--xmas-gold); }
+
+    /* Content */
+    .section-title {
+      font-size: 16px; font-weight: 700; padding: 12px 16px 8px;
+      display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 10;
+    }
+    .song-list {
+      display: flex; flex-direction: column; gap: 8px; padding: 0 16px; position: relative; z-index: 10;
+    }
+    .song-card {
+      display: flex; align-items: center; gap: 11px;
+      background: var(--surface); padding: 9px 10px; border-radius: 12px; cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .song-card.playing { background: #1c3125; border-color: var(--accent); }
+    .song-card img {
+      width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #262626;
+    }
+    .song-info { flex: 1; min-width: 0; }
+    .song-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-artist { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge-tag {
+      display: inline-block; font-size: 9px; background: rgba(29,185,84,0.2); color: var(--accent);
+      padding: 2px 5px; border-radius: 4px; margin-left: 6px; font-weight: 700;
+    }
+    .song-actions { display: flex; align-items: center; gap: 6px; }
+    .dl-btn {
+      background: #243129; color: #fff; border: 1px solid #35473d;
+      font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 14px; cursor: pointer;
+    }
+    .dl-btn.saved { background: rgba(29,185,84,0.2); color: var(--accent); border-color: var(--accent); }
+    .del-btn { background: none; border: none; color: var(--xmas-red); font-size: 16px; cursor: pointer; padding: 4px; }
+
+    .status { text-align: center; color: var(--muted); padding: 34px 20px; font-size: 14px; line-height: 1.5; }
+    .toast {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
+      background: #1a241f; color: #fff; border: 1px solid var(--accent);
+      padding: 8px 16px; border-radius: 20px; font-size: 12px; z-index: 100;
+      display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.7); white-space: nowrap;
+    }
+
+    /* Mini Player */
+    .mini-player {
+      position: fixed; bottom: 58px; left: 8px; right: 8px; z-index: 30;
+      background: #1a241f; border: 1px solid #2b3c32; border-radius: 12px; padding: 8px 12px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.7); cursor: pointer;
+    }
+    .mini-player img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
+    .mini-info { flex: 1; min-width: 0; }
+    .mini-progress {
+      position: absolute; bottom: 0; left: 10px; right: 10px; height: 2px; background: #333; border-radius: 2px; overflow: hidden;
+    }
+    .mini-progress-fill { height: 100%; width: 0%; background: var(--accent); }
+    .mini-play {
+      background: var(--accent); color: #000; border: none; width: 34px; height: 34px;
+      border-radius: 50%; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 30;
+      background: rgba(11,15,13,0.97); border-top: 1px solid #223027;
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    nav button {
+      background: none; border: none; color: var(--muted);
+      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    nav button.active { color: #fff; font-weight: 700; }
+    nav button span.nav-icon { font-size: 18px; }
+
+    /* Full Screen Player */
+    .full-player {
+      position: fixed; inset: 0; z-index: 50;
+      background: linear-gradient(180deg, #2a181c 0%, #111c16 55%, #0b0f0d 100%);
+      display: none; flex-direction: column; padding: 20px; justify-content: space-between;
+    }
+    .full-player.open { display: flex; }
+    .fp-header { display: flex; justify-content: space-between; align-items: center; }
+    .fp-art {
+      width: 100%; max-width: 280px; aspect-ratio: 1; border-radius: 18px;
+      margin: 14px auto; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      border: 2px solid rgba(255,209,102,0.25); overflow: hidden;
+    }
+    .fp-art img { width: 100%; height: 100%; object-fit: cover; }
+    .fp-info { display: flex; justify-content: space-between; align-items: center; }
+    .fp-title { font-size: 20px; font-weight: 700; }
+    .fp-artist { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .fp-slider { margin: 16px 0 6px; }
+    .fp-slider input { width: 100%; accent-color: var(--accent); }
+    .fp-times { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .fp-controls { display: flex; justify-content: space-around; align-items: center; margin: 16px 0; }
+    .fp-controls button { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+    .fp-controls .fp-main-play {
+      background: var(--accent); color: #000; width: 64px; height: 64px;
+      border-radius: 50%; font-size: 24px; font-weight: bold;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="snow" id="snow"></div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Top Powered By Bar with Vikash Ghanghal Photo -->
+  <div class="powered-bar">
+    <span>Powered by <strong>Vikash Ghanghal</strong></span>
+    <img src="data:image/jpeg;base64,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" alt="Vikash Ghanghal" />
+  </div>
+
+  <header>
+    <div class="brand-row">
+      <div class="logo-wrap">
+        <div class="vs-logo">VS<span class="tree-badge">🎄</span></div>
+        <div class="brand-text">
+          <h1>Vs Music</h1>
+          <small>🎄 CHRISTMAS EDITION</small>
+        </div>
+      </div>
+      <span class="xmas-pill">Full + Offline</span>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Koi bhi Hindi, Punjabi ya English song search karein..." />
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </header>
+
+  <!-- Online View -->
+  <div id="onlineView">
+    <div class="chips" id="chips">
+      <button class="chip active" onclick="selectChip(this, 'Arijit Singh')">Arijit Singh</button>
+      <button class="chip" onclick="selectChip(this, 'Bollywood Hits')">Bollywood</button>
+      <button class="chip" onclick="selectChip(this, 'Punjabi Hits')">Punjabi</button>
+      <button class="chip" onclick="selectChip(this, 'Diljit Dosanjh')">Diljit</button>
+      <button class="chip" onclick="selectChip(this, 'Honey Singh')">Honey Singh</button>
+      <button class="chip" onclick="selectChip(this, 'Haryanvi Songs')">Haryanvi</button>
+      <button class="chip" onclick="selectChip(this, 'Christmas Songs')">🎄 Christmas</button>
+      <button class="chip" onclick="selectChip(this, 'Hindi Lofi')">Lo-Fi</button>
+    </div>
+    <div class="section-title">
+      <span id="onlineTitle">Arijit Singh</span>
+      <span id="sourceBadge" style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Saavn / Audius</span>
+    </div>
+    <div id="onlineList" class="song-list">
+      <div class="status">Songs load ho rahe hain...</div>
+    </div>
+  </div>
+
+  <!-- Offline View -->
+  <div id="offlineView" class="hidden">
+    <div class="upload-card">
+      <div>
+        <p><strong>Phone ke MP3 Songs Add Karein</strong></p>
+        <small>Bina internet hamesha chalayein</small>
+      </div>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+ Add MP3</button>
+      <input type="file" id="fileInput" accept="audio/*" multiple class="hidden" onchange="handleLocalFiles(this.files)" />
+    </div>
+    <div class="section-title">
+      <span>📥 Offline Downloads</span>
+      <span id="offlineCount" style="font-size:12px;color:var(--accent);font-weight:700;">0 songs</span>
+    </div>
+    <div id="offlineList" class="song-list"></div>
+  </div>
+
+  <!-- Video Songs View -->
+  <div id="videoView" class="hidden">
+    <div class="section-title">
+      <span id="videoTitle">🎬 Video Songs</span>
+      <span style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Full HD Video</span>
+    </div>
+    <div style="padding:0 16px 12px; position:relative; z-index:10;">
+      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;box-shadow:0 8px 20px rgba(0,0,0,0.6);">
+        <iframe id="videoPlayerFrame" src="" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <span id="nowVideoTitle" style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%;">Koi video song select karein</span>
+        <a id="openYtVideoLink" href="#" target="_blank" style="font-size:11px;font-weight:700;color:#fff;background:#e63946;padding:5px 10px;border-radius:14px;text-decoration:none;">YouTube ↗</a>
+      </div>
+    </div>
+    <div id="videoList" class="song-list">
+      <div class="status">Search karke ya neeche list se koi bhi video song chalayein.</div>
+    </div>
+  </div>
+
+  <!-- Movies View (Bollywood & South Hindi Dubbed) -->
+  <div id="moviesView" class="hidden">
+    <div class="section-title">
+      <span>🍿 Bollywood & South Movies</span>
+      <span style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Hindi Dubbed</span>
+    </div>
+    <div class="chips" style="padding-top:0;">
+      <button class="chip active" onclick="renderMovies('bollywood', this)">Bollywood</button>
+      <button class="chip" onclick="renderMovies('south', this)">South Hindi Dubbed</button>
+      <button class="chip" onclick="renderMovies('old', this)">Old Classics</button>
+    </div>
+    <div style="padding:8px 16px 6px; position:relative; z-index:10;">
+      <div class="search-box">
+        <input type="text" id="movieSearchInput" placeholder="Movie ka naam likhein (e.g. KGF, Pushpa, Hera Pheri)..." />
+        <button onclick="searchMovieYT()">Find</button>
+      </div>
+    </div>
+    <div id="moviesList" class="song-list"></div>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="mini-player hidden" id="miniPlayer" onclick="openFullPlayer()">
+    <img id="miniImg" src="" alt="" />
+    <div class="mini-info">
+      <div id="miniTitle" class="song-title">Track</div>
+      <div id="miniArtist" class="song-artist">Artist</div>
+    </div>
+    <button class="mini-play" id="miniPlayBtn" onclick="event.stopPropagation(); togglePlay()">▶</button>
+    <div class="mini-progress"><div class="mini-progress-fill" id="miniFill"></div></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav>
+    <button id="navOnline" class="active" onclick="switchTab('online')">
+      <span class="nav-icon">🎵</span>Music
+    </button>
+    <button id="navVideo" onclick="switchTab('video')">
+      <span class="nav-icon">🎬</span>Video
+    </button>
+    <button id="navMovies" onclick="switchTab('movies')">
+      <span class="nav-icon">🍿</span>Movies
+    </button>
+    <button id="navOffline" onclick="switchTab('offline')">
+      <span class="nav-icon">📥</span>Offline
+    </button>
+  </nav>
+
+  <!-- Full Screen Player -->
+  <div class="full-player" id="fullPlayer">
+    <div class="fp-header">
+      <button style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer" onclick="closeFullPlayer()">⌄</button>
+      <span id="fpSourceLabel" style="font-size:12px;color:var(--xmas-gold);letter-spacing:1px;font-weight:700;">VS MUSIC</span>
+      <button id="fpDlBtn" class="dl-btn" onclick="saveCurrentToOffline()">⬇ Save</button>
+    </div>
+
+    <div id="fpArtWrap" class="fp-art"></div>
+
+    <div>
+      <div class="fp-info">
+        <div style="min-width:0;padding-right:10px">
+          <div id="fpTitle" class="fp-title">Title</div>
+          <div id="fpArtist" class="fp-artist">Artist</div>
+        </div>
+      </div>
+      <div class="fp-slider">
+        <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
+        <div class="fp-times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+      </div>
+      <div class="fp-controls">
+        <button id="shuffleBtn" onclick="toggleShuffle()" style="font-size:18px;color:var(--muted)">🔀</button>
+        <button onclick="prevSong()">⏮</button>
+        <button id="fpPlayBtn" class="fp-main-play" onclick="togglePlay()">▶</button>
+        <button onclick="nextSong()">⏭</button>
+        <button id="repeatBtn" onclick="toggleRepeat()" style="font-size:18px;color:var(--muted)">🔁</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <script>
+    // Light snowfall effect
+    const snowEl = document.getElementById('snow');
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      f.innerText = i % 3 === 0 ? '❄' : '•';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.animationDuration = (6 + Math.random() * 8) + 's';
+      f.style.animationDelay = Math.random() * 5 + 's';
+      f.style.fontSize = (8 + Math.random() * 8) + 'px';
+      snowEl.appendChild(f);
+    }
+
+    const audio = document.getElementById('audio');
+    const DEFAULT_ART = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#1b2d22"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">🎄</text></svg>');
+    const AUDIUS_HOST = 'https://discoveryprovider.audius.co';
+    const SAAVN_APIS = [
+      'https://jiosaavn-api-s4w2.onrender.com/api/search/songs?limit=40&query=',
+      'https://saavn.dev/api/search/songs?limit=40&query=',
+      'https://jiosaavn-api-privatecvc2.vercel.app/search/songs?limit=40&query='
+    ];
+
+    let onlineTracks = [];
+    let offlineTracks = [];
+    let currentQueue = [];
+    let currentIndex = -1;
+    let currentSong = null;
+    let currentBlobUrl = null;
+    let isShuffle = false;
+    let isRepeat = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    // --- IndexedDB for Offline Storage ---
+    const DB_NAME = 'VsMusicOfflineDB';
+    const STORE_NAME = 'songs';
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function loadOfflineSongs() {
+      if (!db) await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          offlineTracks = (req.result || []).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+          document.getElementById('offlineCount').innerText = `${offlineTracks.length} songs`;
+          renderOfflineList();
+          resolve(offlineTracks);
+        };
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function saveTrackToDB(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function deleteTrackFromDB(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function isSavedOffline(id) {
+      return offlineTracks.some(t => t.id === id);
+    }
+
+    async function handleLocalFiles(files) {
+      if (!files || !files.length) return;
+      if (!db) await openDB();
+      let added = 0;
+      for (const file of files) {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+        await saveTrackToDB({
+          id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: cleanName,
+          artist: 'Local MP3 • Offline',
+          artwork: DEFAULT_ART,
+          blob: file,
+          isOffline: true,
+          savedAt: Date.now()
+        });
+        added++;
+      }
+      await loadOfflineSongs();
+      showToast(`${added} MP3 Offline library mein save!`);
+      document.getElementById('fileInput').value = '';
+    }
+
+    // --- Multi-API Search: JioSaavn (Full Bollywood/Punjabi/Haryanvi) -> Audius Fallback ---
+    async function searchAllSongs(query) {
+      const listEl = document.getElementById('onlineList');
+      document.getElementById('onlineTitle').innerText = query;
+      listEl.innerHTML = '<div class="status">🎄 Songs search ho rahe hain...</div>';
+
+      // 1) Try JioSaavn public API endpoints
+      for (const base of SAAVN_APIS) {
+        try {
+          const res = await fetch(base + encodeURIComponent(query));
+          if (!res.ok) continue;
+          const json = await res.json();
+          const results = (json.data && (json.data.results || json.data)) || [];
+          if (Array.isArray(results) && results.length > 0) {
+            const mapped = results.map(item => {
+              const dlArr = item.downloadUrl || [];
+              const bestAudio = dlArr[dlArr.length - 1] || {};
+              const imgArr = item.image || [];
+              const bestImg = imgArr[imgArr.length - 1] || {};
+              const artists = item.artists && item.artists.primary
+                ? item.artists.primary.map(a => a.name).join(', ')
+                : (item.primaryArtists || 'Unknown Artist');
+              return {
+                id: 'saavn_' + item.id,
+                title: (item.name || item.title || 'Untitled').replace(/&quot;/g, '"').replace(/&#039;/g, "'"),
+                artist: artists,
+                artwork: bestImg.url || bestImg.link || DEFAULT_ART,
+                streamUrl: bestAudio.url || bestAudio.link || '',
+                isOffline: false,
+                source: 'Full'
+              };
+            }).filter(t => t.streamUrl);
+
+            if (mapped.length > 0) {
+              onlineTracks = mapped;
+              document.getElementById('sourceBadge').innerText = `${mapped.length} Full Songs`;
+              renderOnlineList();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2) Fallback: Audius Full-Length Audio API
+      try {
+        const url = `${AUDIUS_HOST}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=VsMusic`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const json = await res.json();
+          const items = json.data || [];
+          if (items.length > 0) {
+            onlineTracks = items.slice(0, 40).map(item => ({
+              id: 'audius_' + item.id,
+              title: item.title || 'Untitled',
+              artist: (item.user && item.user.name) ? item.user.name : 'Unknown Artist',
+              artwork: (item.artwork && (item.artwork['480x480'] || item.artwork['150x150'])) || DEFAULT_ART,
+              streamUrl: `${AUDIUS_HOST}/v1/tracks/${item.id}/stream?app_name=VsMusic`,
+              isOffline: false,
+              source: 'Full'
+            }));
+            document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Audius`;
+            renderOnlineList();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 3) Fallback: iTunes JSONP (Huge Bollywood/Punjabi/English catalog)
+      const cbName = 'vsItunesCb_' + Date.now();
+      window[cbName] = function(data) {
+        delete window[cbName];
+        const items = (data && data.results ? data.results : []).filter(s => s.trackName);
+        if (items.length > 0) {
+          onlineTracks = items.map(s => ({
+            id: 'itunes_' + s.trackId,
+            title: s.trackName,
+            artist: s.artistName,
+            artwork: (s.artworkUrl100 || DEFAULT_ART).replace('100x100', '300x300'),
+            streamUrl: s.previewUrl || '',
+            isOffline: false,
+            source: 'Preview'
+          }));
+          document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Songs`;
+          renderOnlineList();
+          renderVideoList();
+          return;
+        }
+        listEl.innerHTML = '<div class="status">Songs load nahi hue.<br>Internet check karein ya <b>Offline tab</b> mein apne MP3 add karein.</div>';
+      };
+      const sc = document.createElement('script');
+      sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=50&country=IN&callback=${cbName}`;
+      sc.onerror = () => {
+        delete window[cbName];
+        listEl.innerHTML = '<div class="status">Songs load nahi hue.<br>Internet check karein ya <b>Offline tab</b> mein apne MP3 add karein.</div>';
+      };
+      document.body.appendChild(sc);
+    }
+
+    async function downloadTrackOffline(track) {
+      if (!track || track.isOffline) return;
+      if (isSavedOffline(track.id)) {
+        showToast('Pehle se Offline saved hai!');
+        return;
+      }
+      showToast('Download ho raha hai...');
+      try {
+        const res = await fetch(track.streamUrl);
+        if (!res.ok) throw new Error('fail');
+        const blob = await res.blob();
+        await saveTrackToDB({
+          id: track.id,
+          title: track.title,
+          artist: track.artist,
+          artwork: track.artwork,
+          blob: blob,
+          isOffline: true,
+          savedAt: Date.now()
+        });
+        await loadOfflineSongs();
+        renderOnlineList();
+        updateFpSaveBtn();
+        showToast('✅ Saved! Ab offline sunein.');
+      } catch (err) {
+        showToast('Download blocked/failed. Internet check karein.');
+      }
+    }
+
+    async function removeOfflineSong(id) {
+      await deleteTrackFromDB(id);
+      await loadOfflineSongs();
+      renderOnlineList();
+      showToast('Offline se hata diya gaya.');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderOnlineList() {
+      const listEl = document.getElementById('onlineList');
+      if (!onlineTracks.length) {
+        listEl.innerHTML = '<div class="status">Koi gaana nahi mila.</div>';
+        return;
+      }
+      listEl.innerHTML = onlineTracks.map((song, i) => {
+        const playing = currentSong && currentSong.id === song.id;
+        const saved = isSavedOffline(song.id);
+        return `
+          <div class="song-card ${playing ? 'playing' : ''}" onclick="playFromQueue('online', ${i})">
+            <img src="${song.artwork}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+            <div class="song-info">
+              <div class="song-title">${escapeHtml(song.title)}</div>
+              <div class="song-artist">${escapeHtml(song.artist)}</div>
+            </div>
+            <div class="song-actions">
+              <button class="dl-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); downloadByIndex(${i})">${saved ? '✓ Saved' : '⬇ Save'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderVideoList();
+    }
+
+    function renderVideoList() {
+      const vList = document.getElementById('videoList');
+      if (!vList) return;
+      if (!onlineTracks.length) {
+        vList.innerHTML = '<div class="status">Video songs ke liye upar Search karein.</div>';
+        return;
+      }
+      vList.innerHTML = onlineTracks.map((song, i) => `
+        <div class="song-card" onclick="playVideoSong(${i})">
+          <img src="${song.artwork}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+          <div class="song-info">
+            <div class="song-title">${escapeHtml(song.title)}</div>
+            <div class="song-artist">${escapeHtml(song.artist)}</div>
+          </div>
+          <div class="song-actions">
+            <button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Video</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function playVideoSong(i) {
+      const song = onlineTracks[i];
+      if (!song) return;
+      audio.pause();
+      updatePlayButtons(false);
+      const q = encodeURIComponent(song.title + ' ' + song.artist + ' official video song');
+      document.getElementById('videoPlayerFrame').src = `https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`;
+      document.getElementById('nowVideoTitle').innerText = song.title + ' - ' + song.artist;
+      document.getElementById('openYtVideoLink').href = `https://www.youtube.com/results?search_query=${q}`;
+      switchTab('video');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderOfflineList() {
+      const listEl = document.getElementById('offlineList');
+      if (!offlineTracks.length) {
+        listEl.innerHTML = '<div class="status">Abhi koi offline song nahi hai.<br>Online se <b>⬇ Save</b> karein ya <b>+ Add MP3</b> dabayein.</div>';
+        return;
+      }
+      listEl.innerHTML = offlineTracks.map((song, i) => {
+        const playing = currentSong && currentSong.id === song.id;
+        return `
+          <div class="song-card ${playing ? 'playing' : ''}" onclick="playFromQueue('offline', ${i})">
+            <img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+            <div class="song-info">
+              <div class="song-title">${escapeHtml(song.title)}<span class="badge-tag">OFFLINE</span></div>
+              <div class="song-artist">${escapeHtml(song.artist)}</div>
+            </div>
+            <div class="song-actions">
+              <button class="del-btn" onclick="event.stopPropagation(); removeOfflineSong('${song.id}')">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadByIndex(i) {
+      if (onlineTracks[i]) downloadTrackOffline(onlineTracks[i]);
+    }
+
+    function playFromQueue(source, index) {
+      currentQueue = source === 'offline' ? [...offlineTracks] : [...onlineTracks];
+      currentIndex = index;
+      currentSong = currentQueue[index];
+      playSong(currentSong);
+      renderOnlineList();
+      renderOfflineList();
+    }
+
+    function playSong(song) {
+      if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+      if (song.isOffline && song.blob) {
+        currentBlobUrl = URL.createObjectURL(song.blob);
+        audio.src = currentBlobUrl;
+        document.getElementById('fpSourceLabel').innerText = 'OFFLINE • VS MUSIC';
+      } else {
+        audio.src = song.streamUrl;
+        document.getElementById('fpSourceLabel').innerText = '🎄 VS MUSIC • FULL';
+      }
+      audio.play().catch(() => {});
+      document.getElementById('miniPlayer').classList.remove('hidden');
+      document.getElementById('miniImg').src = song.artwork || DEFAULT_ART;
+      document.getElementById('miniTitle').innerText = song.title;
+      document.getElementById('miniArtist').innerText = song.artist;
+      document.getElementById('fpArtWrap').innerHTML = `<img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" />`;
+      document.getElementById('fpTitle').innerText = song.title;
+      document.getElementById('fpArtist').innerText = song.artist;
+      updatePlayButtons(true);
+      updateFpSaveBtn();
+    }
+
+    function updateFpSaveBtn() {
+      const btn = document.getElementById('fpDlBtn');
+      if (!currentSong) return;
+      if (currentSong.isOffline || isSavedOffline(currentSong.id)) {
+        btn.innerText = '✓ Offline'; btn.classList.add('saved');
+      } else {
+        btn.innerText = '⬇ Save'; btn.classList.remove('saved');
+      }
+    }
+
+    function saveCurrentToOffline() {
+      if (!currentSong || currentSong.isOffline) return;
+      downloadTrackOffline(currentSong);
+    }
+
+    function togglePlay() {
+      if (!audio.src) return;
+      if (audio.paused) { audio.play(); updatePlayButtons(true); }
+      else { audio.pause(); updatePlayButtons(false); }
+    }
+    function updatePlayButtons(isPlaying) {
+      document.getElementById('miniPlayBtn').innerText = isPlaying ? '⏸' : '▶';
+      document.getElementById('fpPlayBtn').innerText = isPlaying ? '⏸' : '▶';
+    }
+
+    function nextSong() {
+      if (!currentQueue.length) return;
+      currentIndex = isShuffle ? Math.floor(Math.random() * currentQueue.length) : (currentIndex + 1) % currentQueue.length;
+      currentSong = currentQueue[currentIndex];
+      playSong(currentSong); renderOnlineList(); renderOfflineList();
+    }
+    function prevSong() {
+      if (!currentQueue.length) return;
+      currentIndex = (currentIndex - 1 + currentQueue.length) % currentQueue.length;
+      currentSong = currentQueue[currentIndex];
+      playSong(currentSong); renderOnlineList(); renderOfflineList();
+    }
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      document.getElementById('shuffleBtn').style.color = isShuffle ? 'var(--accent)' : 'var(--muted)';
+    }
+    function toggleRepeat() {
+      isRepeat = !isRepeat;
+      document.getElementById('repeatBtn').style.color = isRepeat ? 'var(--accent)' : 'var(--muted)';
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+    function seekTo(val) { if (audio.duration) audio.currentTime = (val / 100) * audio.duration; }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      document.getElementById('seekBar').value = pct;
+      document.getElementById('miniFill').style.width = pct + '%';
+      document.getElementById('curTime').innerText = formatTime(audio.currentTime);
+      document.getElementById('durTime').innerText = formatTime(audio.duration);
+    });
+    audio.addEventListener('ended', () => { if (isRepeat) { audio.currentTime = 0; audio.play(); } else nextSong(); });
+
+    function doSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return;
+      switchTab('online');
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      searchAllSongs(q);
+    }
+    document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
+
+    function selectChip(btn, query) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      searchAllSongs(query);
+    }
+
+    const MOVIES_DATA = {
+      bollywood: [
+        { title: 'Hera Pheri', info: 'Comedy • Bollywood Classic' },
+        { title: 'Bhagam Bhag', info: 'Comedy • Akshay Kumar' },
+        { title: 'Phir Hera Pheri', info: 'Comedy • Bollywood' },
+        { title: 'Nayak The Real Hero', info: 'Action • Anil Kapoor' },
+        { title: 'Ghatak', info: 'Action • Sunny Deol' },
+        { title: 'Welcome', info: 'Comedy • Bollywood' }
+      ],
+      south: [
+        { title: 'KGF Chapter 1 Hindi Dubbed', info: 'Action • Yash' },
+        { title: 'Pushpa The Rise Hindi Dubbed', info: 'Action • Allu Arjun' },
+        { title: 'Sarrainodu Hindi Dubbed', info: 'Action • Allu Arjun' },
+        { title: 'Magadheera Hindi Dubbed', info: 'Action • Ram Charan' },
+        { title: 'Baahubali Hindi Dubbed', info: 'Epic • Prabhas' },
+        { title: 'Surya The Soldier Hindi Dubbed', info: 'Action • Allu Arjun' }
+      ],
+      old: [
+        { title: 'Sholay Full Movie', info: 'Classic • 1975' },
+        { title: 'Karan Arjun Full Movie', info: 'Action • 1995' },
+        { title: 'Dilwale Dulhania Le Jayenge', info: 'Romance • 1995' },
+        { title: 'Andaaz Apna Apna', info: 'Comedy • 1994' }
+      ]
+    };
+
+    function renderMovies(cat, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = MOVIES_DATA[cat] || MOVIES_DATA.bollywood;
+      const el = document.getElementById('moviesList');
+      el.innerHTML = list.map(m => {
+        const q = encodeURIComponent(m.title + ' full movie hindi');
+        return `
+          <div class="song-card" onclick="window.open('https://www.youtube.com/results?search_query=${q}', '_blank')">
+            <div style="width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🍿</div>
+            <div class="song-info">
+              <div class="song-title">${escapeHtml(m.title)}</div>
+              <div class="song-artist">${escapeHtml(m.info)}</div>
+            </div>
+            <div class="song-actions">
+              <button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Watch</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function searchMovieYT() {
+      const q = document.getElementById('movieSearchInput').value.trim();
+      if (!q) return;
+      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' full movie hindi dubbed'), '_blank');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('onlineView').classList.toggle('hidden', tab !== 'online');
+      document.getElementById('videoView').classList.toggle('hidden', tab !== 'video');
+      document.getElementById('moviesView').classList.toggle('hidden', tab !== 'movies');
+      document.getElementById('offlineView').classList.toggle('hidden', tab !== 'offline');
+      document.getElementById('navOnline').classList.toggle('active', tab === 'online');
+      document.getElementById('navVideo').classList.toggle('active', tab === 'video');
+      document.getElementById('navMovies').classList.toggle('active', tab === 'movies');
+      document.getElementById('navOffline').classList.toggle('active', tab === 'offline');
+      if (tab === 'video') renderVideoList();
+      if (tab === 'movies') renderMovies('bollywood');
+    }
+
+    function openFullPlayer() { document.getElementById('fullPlayer').classList.add('open'); }
+    function closeFullPlayer() { document.getElementById('fullPlayer').classList.remove('open'); }
+
+    // Init
+    openDB().then(loadOfflineSongs);
+    searchAllSongs('Arijit Singh');
+  </script>
+</body>
+</html>
