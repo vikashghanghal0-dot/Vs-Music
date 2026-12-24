@@ -278,27 +278,72 @@
       <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+ Add MP3</button>
       <input type="file" id="fileInput" accept="audio/*" multiple class="hidden" onchange="handleLocalFiles(this.files)" />
     </div>
+    <div class="upload-card" style="margin-top:8px; border-color:var(--xmas-red);">
+      <div>
+        <p><strong>Phone ke Videos Save Karein (Offline)</strong></p>
+        <small>MP4/WebM video save karke bina internet chalayein</small>
+      </div>
+      <button class="upload-btn" style="background:var(--xmas-red);color:#fff;" onclick="document.getElementById('offlineVideoInput').click()">+ Save Video</button>
+      <input type="file" id="offlineVideoInput" accept="video/*" multiple class="hidden" onchange="handleLocalVideoFiles(this.files)" />
+    </div>
     <div class="section-title">
-      <span>📥 Offline Downloads</span>
-      <span id="offlineCount" style="font-size:12px;color:var(--accent);font-weight:700;">0 songs</span>
+      <span>📥 Offline Audio & Videos</span>
+      <span id="offlineCount" style="font-size:12px;color:var(--accent);font-weight:700;">0 items</span>
     </div>
     <div id="offlineList" class="song-list"></div>
   </div>
 
-  <!-- Video Songs View -->
+  <!-- Video Songs View (Local MP4 Player + Direct YouTube Launcher) -->
   <div id="videoView" class="hidden">
     <div class="section-title">
-      <span id="videoTitle">🎬 Video Songs</span>
-      <span style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Full HD Video</span>
+      <span id="videoTitle">🎬 Video Songs (In-App)</span>
+      <span style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Dailymotion + Local</span>
     </div>
-    <div style="padding:0 16px 12px; position:relative; z-index:10;">
+    <div style="padding:0 16px 8px; position:relative; z-index:10;">
+      <div class="search-box">
+        <input type="text" id="dmSearchInput" placeholder="Video song search karein (e.g. Arijit Singh, Punjabi)..." />
+        <button onclick="searchDailymotionVideos()">Find</button>
+      </div>
+    </div>
+    <div id="dmVideoList" class="song-list" style="margin-bottom:10px;"></div>
+    <div class="upload-card" style="margin-top:4px;">
+      <div>
+        <p><strong>Phone ke Video Songs Chalayein</strong></p>
+        <small>MP4/WebM video bina internet app mein play karein</small>
+      </div>
+      <button class="upload-btn" style="background:var(--xmas-red);color:#fff;" onclick="document.getElementById('videoFileInput').click()">+ Add Video</button>
+      <input type="file" id="videoFileInput" accept="video/*" class="hidden" onchange="playLocalVideo(this.files[0])" />
+    </div>
+    <div style="padding:6px 16px 4px; position:relative; z-index:10;">
+      <div class="search-box">
+        <input type="text" id="onlineVideoUrlInput" placeholder="YouTube link ya direct MP4 video link paste karein..." />
+        <button onclick="playOnlineVideoFromInput()">Play</button>
+      </div>
+    </div>
+
+    <div id="onlineVideoBox" class="hidden" style="padding:8px 16px 12px; position:relative; z-index:10;">
       <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;box-shadow:0 8px 20px rgba(0,0,0,0.6);">
-        <iframe id="videoPlayerFrame" src="" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="onlineVideoIframe" class="hidden" src="" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <video id="onlineMp4Player" class="hidden" controls playsinline style="width:100%;height:100%;object-fit:contain;"></video>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-        <span id="nowVideoTitle" style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%;">Koi video song select karein</span>
-        <a id="openYtVideoLink" href="#" target="_blank" style="font-size:11px;font-weight:700;color:#fff;background:#e63946;padding:5px 10px;border-radius:14px;text-decoration:none;">YouTube ↗</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;">
+        <span id="onlineVideoLabel" style="font-size:12px;font-weight:600;color:var(--xmas-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">Online Video</span>
+        <button id="saveOnlineVideoBtn" class="dl-btn hidden" onclick="saveCurrentOnlineVideo()" style="background:var(--accent);color:#000;border-color:var(--accent);">⬇ Save Offline</button>
+        <button onclick="closeOnlineVideo()" style="background:none;border:none;color:var(--xmas-red);font-size:12px;font-weight:700;cursor:pointer;">Close ✕</button>
       </div>
+    </div>
+
+    <div id="localVideoBox" class="hidden" style="padding:4px 16px 12px; position:relative; z-index:10;">
+      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;box-shadow:0 8px 20px rgba(0,0,0,0.6);">
+        <video id="localVideoPlayer" controls playsinline style="width:100%;height:100%;object-fit:contain;"></video>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <span id="localVideoName" style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78%;">Local Video</span>
+        <button onclick="closeLocalVideo()" style="background:none;border:none;color:var(--xmas-red);font-size:12px;font-weight:700;cursor:pointer;">Close ✕</button>
+      </div>
+    </div>
+    <div class="section-title" style="padding-top:6px;">
+      <span style="font-size:14px;">🔥 Direct Video Songs (YouTube)</span>
     </div>
     <div id="videoList" class="song-list">
       <div class="status">Search karke ya neeche list se koi bhi video song chalayein.</div>
@@ -449,7 +494,7 @@
         const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => {
           offlineTracks = (req.result || []).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-          document.getElementById('offlineCount').innerText = `${offlineTracks.length} songs`;
+          document.getElementById('offlineCount').innerText = `${offlineTracks.length} items`;
           renderOfflineList();
           resolve(offlineTracks);
         };
@@ -499,6 +544,56 @@
       await loadOfflineSongs();
       showToast(`${added} MP3 Offline library mein save!`);
       document.getElementById('fileInput').value = '';
+    }
+
+    async function handleLocalVideoFiles(files) {
+      if (!files || !files.length) return;
+      if (!db) await openDB();
+      let added = 0;
+      for (const file of files) {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+        await saveTrackToDB({
+          id: 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: cleanName,
+          artist: 'Saved Video • Offline',
+          artwork: DEFAULT_ART,
+          blob: file,
+          mediaType: 'video',
+          isOffline: true,
+          savedAt: Date.now()
+        });
+        added++;
+      }
+      await loadOfflineSongs();
+      showToast(`${added} Video Offline library mein save!`);
+      document.getElementById('offlineVideoInput').value = '';
+    }
+
+    async function saveCurrentOnlineVideo() {
+      const mp4 = document.getElementById('onlineMp4Player');
+      const url = mp4.src;
+      if (!url) return;
+      showToast('Video offline save ho raha hai...');
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('fail');
+        const blob = await res.blob();
+        const name = url.split('/').pop().split('?')[0] || ('Online Video ' + new Date().toLocaleDateString());
+        await saveTrackToDB({
+          id: 'vid_url_' + Date.now(),
+          title: name.replace(/\.[^/.]+$/, ''),
+          artist: 'Online Video • Offline',
+          artwork: DEFAULT_ART,
+          blob: blob,
+          mediaType: 'video',
+          isOffline: true,
+          savedAt: Date.now()
+        });
+        await loadOfflineSongs();
+        showToast('✅ Video Offline save ho gaya!');
+      } catch (e) {
+        showToast('Is link ko direct save karna blocked hai.');
+      }
     }
 
     // --- Multi-API Search: JioSaavn (Full Bollywood/Punjabi/Haryanvi) -> Audius Fallback ---
@@ -687,17 +782,159 @@
       `).join('');
     }
 
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    async function searchDailymotionVideos(customQuery) {
+      const q = (customQuery || document.getElementById('dmSearchInput').value.trim() || 'Bollywood video song');
+      const listEl = document.getElementById('dmVideoList');
+      listEl.innerHTML = '<div class="status" style="padding:14px;">🎬 In-app videos search ho rahe hain...</div>';
+      try {
+        const url = `https://api.dailymotion.com/videos?search=${encodeURIComponent(q)}&limit=15&fields=id,title,thumbnail_240_url,owner.screenname,duration`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('fail');
+        const json = await res.json();
+        const items = json.list || [];
+        if (!items.length) {
+          listEl.innerHTML = '<div class="status" style="padding:14px;">Is naam se koi video nahi mila. Kuch aur search karein.</div>';
+          return;
+        }
+        listEl.innerHTML = items.map(v => {
+          const safeTitle = escapeHtml(v.title);
+          const owner = escapeHtml(v['owner.screenname'] || 'Dailymotion');
+          const thumb = v.thumbnail_240_url || DEFAULT_ART;
+          const mins = v.duration ? Math.floor(v.duration / 60) + ':' + String(v.duration % 60).padStart(2, '0') : '';
+          return `
+            <div class="song-card" onclick="playDailymotionVideo('${v.id}', '${safeTitle.replace(/'/g, "\\'")}')">
+              <img src="${thumb}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+              <div class="song-info">
+                <div class="song-title">${safeTitle}</div>
+                <div class="song-artist">${owner}${mins ? ' • ' + mins : ''}</div>
+              </div>
+              <div class="song-actions">
+                <button class="dl-btn" style="background:var(--accent);border-color:var(--accent);color:#000;">▶ Play</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        listEl.innerHTML = '<div class="status" style="padding:14px;">Videos load nahi hue. Live GitHub Pages link par try karein.</div>';
+      }
+    }
+
+    function playDailymotionVideo(id, title) {
+      audio.pause();
+      updatePlayButtons(false);
+      closeLocalVideo();
+      const box = document.getElementById('onlineVideoBox');
+      const iframe = document.getElementById('onlineVideoIframe');
+      const mp4 = document.getElementById('onlineMp4Player');
+      const label = document.getElementById('onlineVideoLabel');
+
+      mp4.pause();
+      mp4.src = '';
+      mp4.classList.add('hidden');
+      iframe.classList.remove('hidden');
+      iframe.src = `https://www.dailymotion.com/embed/video/${id}?autoplay=1`;
+      label.innerText = title || 'Dailymotion Video';
+      document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
+      box.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function playOnlineVideoFromInput() {
+      const raw = document.getElementById('onlineVideoUrlInput').value.trim();
+      if (!raw) { showToast('Pehle koi video link paste karein.'); return; }
+      audio.pause();
+      updatePlayButtons(false);
+      closeLocalVideo();
+
+      const ytId = extractYouTubeId(raw);
+      const box = document.getElementById('onlineVideoBox');
+      const iframe = document.getElementById('onlineVideoIframe');
+      const mp4 = document.getElementById('onlineMp4Player');
+      const label = document.getElementById('onlineVideoLabel');
+
+      box.classList.remove('hidden');
+      if (ytId) {
+        mp4.pause();
+        mp4.src = '';
+        mp4.classList.add('hidden');
+        iframe.classList.remove('hidden');
+        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+        label.innerText = 'YouTube Online Video';
+        document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
+      } else {
+        iframe.src = '';
+        iframe.classList.add('hidden');
+        mp4.classList.remove('hidden');
+        mp4.src = raw;
+        mp4.play().catch(() => {});
+        label.innerText = 'Direct Online Video';
+        document.getElementById('saveOnlineVideoBtn').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeOnlineVideo() {
+      const iframe = document.getElementById('onlineVideoIframe');
+      const mp4 = document.getElementById('onlineMp4Player');
+      iframe.src = '';
+      mp4.pause();
+      mp4.src = '';
+      document.getElementById('onlineVideoBox').classList.add('hidden');
+    }
+
+    let localVideoUrl = null;
+    function playLocalVideo(file) {
+      if (!file) return;
+      audio.pause();
+      updatePlayButtons(false);
+      if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+      localVideoUrl = URL.createObjectURL(file);
+      const player = document.getElementById('localVideoPlayer');
+      player.src = localVideoUrl;
+      document.getElementById('localVideoName').innerText = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('localVideoBox').classList.remove('hidden');
+      player.play().catch(() => {});
+      document.getElementById('videoFileInput').value = '';
+    }
+
+    function playOfflineVideo(i) {
+      const vid = offlineTracks[i];
+      if (!vid || !vid.blob) return;
+      audio.pause();
+      updatePlayButtons(false);
+      closeOnlineVideo();
+      if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+      localVideoUrl = URL.createObjectURL(vid.blob);
+      const player = document.getElementById('localVideoPlayer');
+      player.src = localVideoUrl;
+      document.getElementById('localVideoName').innerText = vid.title;
+      document.getElementById('localVideoBox').classList.remove('hidden');
+      switchTab('video');
+      player.play().catch(() => {});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeLocalVideo() {
+      const player = document.getElementById('localVideoPlayer');
+      player.pause();
+      player.src = '';
+      document.getElementById('localVideoBox').classList.add('hidden');
+      if (localVideoUrl) { URL.revokeObjectURL(localVideoUrl); localVideoUrl = null; }
+    }
+
     function playVideoSong(i) {
       const song = onlineTracks[i];
       if (!song) return;
       audio.pause();
       updatePlayButtons(false);
       const q = encodeURIComponent(song.title + ' ' + song.artist + ' official video song');
-      document.getElementById('videoPlayerFrame').src = `https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`;
-      document.getElementById('nowVideoTitle').innerText = song.title + ' - ' + song.artist;
-      document.getElementById('openYtVideoLink').href = `https://www.youtube.com/results?search_query=${q}`;
-      switchTab('video');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank');
     }
 
     function renderOfflineList() {
@@ -707,12 +944,18 @@
         return;
       }
       listEl.innerHTML = offlineTracks.map((song, i) => {
-        const playing = currentSong && currentSong.id === song.id;
+        const isVid = song.mediaType === 'video';
+        const playing = !isVid && currentSong && currentSong.id === song.id;
+        const clickFn = isVid ? `playOfflineVideo(${i})` : `playFromQueue('offline', ${i})`;
+        const badge = isVid ? '<span class="badge-tag" style="background:rgba(230,57,70,0.22);color:#ff6b78;">VIDEO • OFFLINE</span>' : '<span class="badge-tag">OFFLINE</span>';
+        const icon = isVid
+          ? '<div style="width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎬</div>'
+          : `<img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" alt="" />`;
         return `
-          <div class="song-card ${playing ? 'playing' : ''}" onclick="playFromQueue('offline', ${i})">
-            <img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+          <div class="song-card ${playing ? 'playing' : ''}" onclick="${clickFn}">
+            ${icon}
             <div class="song-info">
-              <div class="song-title">${escapeHtml(song.title)}<span class="badge-tag">OFFLINE</span></div>
+              <div class="song-title">${escapeHtml(song.title)}${badge}</div>
               <div class="song-artist">${escapeHtml(song.artist)}</div>
             </div>
             <div class="song-actions">
@@ -829,6 +1072,7 @@
       searchAllSongs(q);
     }
     document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
+    document.getElementById('dmSearchInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchDailymotionVideos(); });
 
     function selectChip(btn, query) {
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -900,7 +1144,7 @@
       document.getElementById('navVideo').classList.toggle('active', tab === 'video');
       document.getElementById('navMovies').classList.toggle('active', tab === 'movies');
       document.getElementById('navOffline').classList.toggle('active', tab === 'offline');
-      if (tab === 'video') renderVideoList();
+      if (tab === 'video') { renderVideoList(); if (!document.getElementById('dmVideoList').innerHTML.trim()) searchDailymotionVideos('Arijit Singh video song'); }
       if (tab === 'movies') renderMovies('bollywood');
     }
 
