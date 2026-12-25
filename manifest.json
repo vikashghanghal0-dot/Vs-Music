@@ -1,22 +1,22 @@
 {
-  "name": "Vs Music - Christmas Edition",
-  "short_name": "Vs Music",
-  "description": "Online & Offline Music & Video Player powered by Vikash Ghanghal",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0b0f0d",
-  "theme_color": "#0b0f0d",
-  "orientation": "portrait",
-    "icons": [
-    {
-      "src": "1000158362.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "1000158362.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-    ]
+"name": "Vs Music - Christmas Edition",
+"short_name": "Vs Music",
+"description": "Online & Offline Music & Video Player powered by Vikash Ghanghal",
+"start_url": "./index.html",
+"display": "standalone",
+"background_color": "#0b0f0d",
+"theme_color": "#0b0f0d",
+"orientation": "portrait",
+"icons": [
+{
+"src": "IMG_20261225_214314.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "IMG_20261225_214314.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
 }
