@@ -9,25 +9,63 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vs Music" />
   <link rel="manifest" href="manifest.json" />
-  <title>Vs Music - Christmas Edition</title>
+  <title>Vs Music</title>
   <style>
     :root {
-      --bg: #0b0f0d;
-      --surface: #151c18;
-      --surface-hover: #202b25;
-      --accent: #1DB954;
+      --bg: #07090b;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --accent: #1ed760;
       --xmas-red: #e63946;
       --xmas-gold: #ffd166;
-      --text: #ffffff;
-      --muted: #a7b3ad;
+      --text: #f8fafc;
+      --muted: #a8b3bd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: radial-gradient(circle at top, #1b2d22 0%, var(--bg) 45%);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(30, 215, 96, 0.35) 0%, transparent 38%),
+        radial-gradient(circle at 90% 12%, rgba(236, 72, 153, 0.32) 0%, transparent 38%),
+        radial-gradient(circle at 80% 65%, rgba(56, 189, 248, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(255, 209, 102, 0.24) 0%, transparent 42%),
+        #06080d;
+      background-attachment: fixed;
       color: var(--text);
-      padding-bottom: 145px;
+      padding-bottom: 156px;
       min-height: 100vh;
     }
+    .admin-name-glow {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffd166, #ffffff, #1ed760, #ffd166);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: adminShimmer 3s linear infinite;
+    }
+    @keyframes adminShimmer {
+      to { background-position: 200% center; }
+    }
+    .admin-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ffd166, #f59e0b);
+      color: #000;
+      margin-left: 5px;
+      letter-spacing: 0.5px;
+      vertical-align: middle;
+      box-shadow: 0 0 8px rgba(255, 209, 102, 0.5);
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 6px; }
+    .eq-bars span { width: 2.5px; background: var(--accent); border-radius: 2px; animation: eqPulse 0.8s ease-in-out infinite alternate; }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse { from { height: 3px; } to { height: 12px; } }
 
     /* Subtle Falling Snow */
     .snow {
@@ -43,21 +81,31 @@
 
     /* Top Powered-By Banner */
     .powered-bar {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(90deg, #9b1d26, #c1121f, #9b1d26);
-      padding: 6px 12px; font-size: 12px; font-weight: 700; color: #fff;
-      letter-spacing: 0.3px; position: relative; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 -1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.35);
+      padding: 8px 14px; font-size: 12px; font-weight: 700; color: #fff;
+      letter-spacing: 0.2px; position: relative; z-index: 25;
+      border-bottom: 1px solid rgba(255,209,102,0.35);
     }
+    .pb-left { display: flex; align-items: center; gap: 10px; }
     .powered-bar img {
-      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
-      border: 1.5px solid var(--xmas-gold);
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--xmas-gold); box-shadow: 0 0 14px rgba(255,209,102,0.55);
     }
+    .pb-links { display: flex; align-items: center; gap: 6px; }
+    .pb-btn {
+      text-decoration: none; font-size: 11px; font-weight: 700; color: #fff;
+      padding: 5px 9px; border-radius: 14px; display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    .pb-wa { background: #25D366; color: #000; }
+    .pb-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
 
     /* Header */
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(11,15,13,0.94); backdrop-filter: blur(12px);
-      padding: 12px 16px; border-bottom: 1px solid #223027;
+      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      padding: 12px 16px; border-bottom: 1px solid var(--glass-border);
     }
     .brand-row {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
@@ -90,8 +138,8 @@
 
     .search-box { display: flex; gap: 8px; }
     .search-box input {
-      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid #2a3a30;
-      background: #1b241f; color: #fff; font-size: 14px; outline: none;
+      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); color: #fff; font-size: 14px; outline: none;
     }
     .search-box button {
       background: var(--accent); color: #000; font-weight: 800;
@@ -101,8 +149,8 @@
     /* Upload Card */
     .upload-card {
       margin: 12px 16px 6px; padding: 13px 14px; border-radius: 12px;
-      background: linear-gradient(135deg, #1b3124, #141a17);
-      border: 1px dashed var(--accent);
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(30,215,96,0.4);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       position: relative; z-index: 10;
     }
@@ -120,8 +168,8 @@
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: #1d2721; color: #fff; padding: 7px 14px;
-      border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; border: 1px solid #28362e;
+      background: rgba(255,255,255,0.07); backdrop-filter: blur(12px); color: #fff; padding: 7px 14px;
+      border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; border: 1px solid var(--glass-border);
     }
     .chip.active { background: var(--xmas-red); color: #fff; font-weight: 700; border-color: var(--xmas-gold); }
 
@@ -135,10 +183,10 @@
     }
     .song-card {
       display: flex; align-items: center; gap: 11px;
-      background: var(--surface); padding: 9px 10px; border-radius: 12px; cursor: pointer;
-      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05)); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); padding: 10px 11px; border-radius: 16px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 8px 24px rgba(0,0,0,0.28); transition: transform 0.15s ease, background 0.15s ease;
     }
-    .song-card.playing { background: #1c3125; border-color: var(--accent); }
+    .song-card.playing { background: rgba(30, 215, 96, 0.16); border-color: rgba(30, 215, 96, 0.55); box-shadow: 0 0 18px rgba(30, 215, 96, 0.16); }
     .song-card img {
       width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #262626;
     }
@@ -168,7 +216,7 @@
     /* Mini Player */
     .mini-player {
       position: fixed; bottom: 58px; left: 8px; right: 8px; z-index: 30;
-      background: #1a241f; border: 1px solid #2b3c32; border-radius: 12px; padding: 8px 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.28); border-radius: 18px; padding: 9px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 30px rgba(0,0,0,0.45);
       display: flex; align-items: center; gap: 10px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.7); cursor: pointer;
     }
@@ -186,7 +234,7 @@
     /* Bottom Navigation */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 30;
-      background: rgba(11,15,13,0.97); border-top: 1px solid #223027;
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(255,255,255,0.22);
       display: flex; justify-content: space-around; align-items: center;
     }
     nav button {
@@ -231,9 +279,18 @@
   <div id="toast" class="toast"></div>
 
   <!-- Top Powered By Bar with Vikash Ghanghal Photo -->
-  <div class="powered-bar">
-    <span>Powered by <strong>Vikash Ghanghal</strong></span>
-    <img src="data:image/jpeg;base64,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" alt="Vikash Ghanghal" />
+    <div class="powered-bar">
+    <div class="pb-left">
+      <img src="data:image/jpeg;base64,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" alt="Vikash Ghanghal" />
+      <div style="line-height:1.2;">
+        <div style="font-size:10px;color:#e2e8f0;font-weight:600;">Powered by<span class="admin-badge">👑 ADMIN</span></div>
+        <div class="admin-name-glow">Vikash Ghanghal</div>
+      </div>
+    </div>
+    <div class="pb-links">
+      <a class="pb-btn pb-wa" href="https://wa.me/916378565324?s=t" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pb-btn pb-ig" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=3rxns4o" target="_blank" rel="noopener">Insta</a>
+    </div>
   </div>
 
   <header>
@@ -264,6 +321,7 @@
       <button class="chip" onclick="selectChip(this, 'Haryanvi Songs')">Haryanvi</button>
       <button class="chip" onclick="selectChip(this, 'Christmas Songs')">🎄 Christmas</button>
       <button class="chip" onclick="selectChip(this, 'Hindi Lofi')">Lo-Fi</button>
+      <button class="chip" onclick="showLikedSongs(this)">❤️ Liked</button>
     </div>
     <div class="section-title">
       <span id="onlineTitle">Arijit Singh</span>
@@ -271,6 +329,9 @@
     </div>
     <div id="onlineList" class="song-list">
       <div class="status">Songs load ho rahe hain...</div>
+    </div>
+    <div id="loadMoreWrap" style="padding:12px 16px 4px; text-align:center; position:relative; z-index:10;" class="hidden">
+      <button type="button" onclick="loadMoreFeedSongs()" style="background:rgba(29,185,84,0.18); color:var(--accent); border:1px solid var(--accent); padding:10px 22px; border-radius:24px; font-size:13px; font-weight:700; cursor:pointer; width:100%;">+ Aur Naye Songs Load Karein</button>
     </div>
   </div>
 
@@ -425,6 +486,10 @@
         <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
         <div class="fp-times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
       </div>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:8px;">
+        <button type="button" id="speedBtn" class="dl-btn" onclick="cycleSpeed()" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">1x Speed</button>
+        <button type="button" id="sleepBtn" class="dl-btn" onclick="cycleSleepTimer()" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">🌙 Sleep Off</button>
+      </div>
       <div class="fp-controls">
         <button id="shuffleBtn" onclick="toggleShuffle()" style="font-size:18px;color:var(--muted)">🔀</button>
         <button onclick="prevSong()">⏮</button>
@@ -455,9 +520,9 @@
     const DEFAULT_ART = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#1b2d22"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">🎄</text></svg>');
     const AUDIUS_HOST = 'https://discoveryprovider.audius.co';
     const SAAVN_APIS = [
-      'https://jiosaavn-api-s4w2.onrender.com/api/search/songs?limit=40&query=',
-      'https://saavn.dev/api/search/songs?limit=40&query=',
-      'https://jiosaavn-api-privatecvc2.vercel.app/search/songs?limit=40&query='
+      'https://jiosaavn-api-s4w2.onrender.com/api/search/songs?limit=60&query=',
+      'https://saavn.dev/api/search/songs?limit=60&query=',
+      'https://jiosaavn-api-privatecvc2.vercel.app/search/songs?limit=60&query='
     ];
 
     let onlineTracks = [];
@@ -468,6 +533,34 @@
     let currentBlobUrl = null;
     let isShuffle = false;
     let isRepeat = false;
+    let likedIds = JSON.parse(localStorage.getItem('vsMusicLikes') || '[]');
+    function toggleLike(id, btn) {
+      if (likedIds.includes(id)) {
+        likedIds = likedIds.filter(x => x !== id);
+        showToast('Favorites se hata diya');
+      } else {
+        likedIds.push(id);
+        showToast('❤️ Favorites mein save!');
+      }
+      localStorage.setItem('vsMusicLikes', JSON.stringify(likedIds));
+      if (btn) btn.innerText = likedIds.includes(id) ? '❤️' : '🤍';
+      renderOnlineList();
+    }
+
+    function updateMediaSession(song) {
+      if ('mediaSession' in navigator && song) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: song.title || 'Vs Music',
+          artist: song.artist || 'Vikash Ghanghal',
+          album: 'Vs Music',
+          artwork: [{ src: song.artwork || DEFAULT_ART, sizes: '512x512', type: 'image/png' }]
+        });
+        navigator.mediaSession.setActionHandler('play', () => { audio.play(); updatePlayButtons(true); });
+        navigator.mediaSession.setActionHandler('pause', () => { audio.pause(); updatePlayButtons(false); });
+        navigator.mediaSession.setActionHandler('previoustrack', () => prevSong());
+        navigator.mediaSession.setActionHandler('nexttrack', () => nextSong());
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -603,6 +696,93 @@
       }
     }
 
+    const FEED_QUERIES = [
+      'Arijit Singh', 'Bollywood Hits', 'Punjabi Hits', 'Diljit Dosanjh',
+      'Honey Singh', 'Haryanvi Songs', 'Hindi Romantic', 'Shreya Ghoshal',
+      'Atif Aslam', 'Badshah', 'Jubin Nautiyal', 'Neha Kakkar',
+      'Kishore Kumar', 'Kumar Sanu', 'Hindi Lofi', 'Party Songs Hindi'
+    ];
+    let feedQueryIdx = 0;
+
+    function deduplicateTracks(tracks) {
+      const seenIds = new Set();
+      const seenKeys = new Set();
+      return tracks.filter(t => {
+        const id = t.id || '';
+        const key = ((t.title || '').toLowerCase().trim() + '|' + (t.artist || '').toLowerCase().split(',')[0].trim());
+        if (seenIds.has(id) || seenKeys.has(key)) return false;
+        seenIds.add(id);
+        seenKeys.add(key);
+        return true;
+      });
+    }
+
+    async function fetchTracksForQuery(query) {
+      for (const base of SAAVN_APIS) {
+        try {
+          const res = await fetch(base + encodeURIComponent(query));
+          if (!res.ok) continue;
+          const json = await res.json();
+          const results = (json.data && (json.data.results || json.data)) || [];
+          if (Array.isArray(results) && results.length > 0) {
+            const mapped = results.map(item => {
+              const dlArr = item.downloadUrl || [];
+              const bestAudio = dlArr[dlArr.length - 1] || {};
+              const imgArr = item.image || [];
+              const bestImg = imgArr[imgArr.length - 1] || {};
+              const artists = item.artists && item.artists.primary
+                ? item.artists.primary.map(a => a.name).join(', ')
+                : (item.primaryArtists || 'Unknown Artist');
+              return {
+                id: 'saavn_' + item.id,
+                title: (item.name || item.title || 'Untitled').replace(/&quot;/g, '"').replace(/&#039;/g, "'"),
+                artist: artists,
+                artwork: bestImg.url || bestImg.link || DEFAULT_ART,
+                streamUrl: bestAudio.url || bestAudio.link || '',
+                isOffline: false,
+                source: 'Full'
+              };
+            }).filter(t => t.streamUrl);
+            if (mapped.length > 0) return mapped;
+          }
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    async function loadMixedFeed(reset = false) {
+      const listEl = document.getElementById('onlineList');
+      const wrap = document.getElementById('loadMoreWrap');
+      document.getElementById('onlineTitle').innerText = '🔥 All Mix (No Repeat)';
+      if (reset) {
+        feedQueryIdx = 0;
+        onlineTracks = [];
+        listEl.innerHTML = '<div class="status">🎄 Sabhi mix songs load ho rahe hain...</div>';
+      }
+      const batch = FEED_QUERIES.slice(feedQueryIdx, feedQueryIdx + 4);
+      feedQueryIdx += 4;
+      if (!batch.length) {
+        showToast('Saare mix songs load ho chuke hain!');
+        if (wrap) wrap.classList.add('hidden');
+        return;
+      }
+      const results = await Promise.all(batch.map(q => fetchTracksForQuery(q)));
+      const combined = onlineTracks.concat(...results);
+      onlineTracks = deduplicateTracks(combined);
+      if (onlineTracks.length > 0) {
+        document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Unique Songs`;
+        renderOnlineList();
+        if (wrap) wrap.classList.toggle('hidden', feedQueryIdx >= FEED_QUERIES.length);
+      } else {
+        loadMixedFeed(true);
+      }
+    }
+
+    function loadMoreFeedSongs() {
+      showToast('Aur naye songs load ho rahe hain...');
+      loadMixedFeed(false);
+    }
+
     // --- Multi-API Search: JioSaavn (Full Bollywood/Punjabi/Haryanvi) -> Audius Fallback ---
     async function searchAllSongs(query) {
       const listEl = document.getElementById('onlineList');
@@ -637,8 +817,9 @@
             }).filter(t => t.streamUrl);
 
             if (mapped.length > 0) {
-              onlineTracks = mapped;
-              document.getElementById('sourceBadge').innerText = `${mapped.length} Full Songs`;
+              onlineTracks = deduplicateTracks(mapped);
+              document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Full Songs`;
+              const lmw = document.getElementById('loadMoreWrap'); if (lmw) lmw.classList.add('hidden');
               renderOnlineList();
               return;
             }
@@ -725,6 +906,7 @@
         await loadOfflineSongs();
         renderOnlineList();
         updateFpSaveBtn();
+      updateMediaSession(song);
         showToast('✅ Saved! Ab offline sunein.');
       } catch (err) {
         showToast('Download blocked/failed. Internet check karein.');
@@ -757,10 +939,11 @@
           <div class="song-card ${playing ? 'playing' : ''}" onclick="playFromQueue('online', ${i})">
             <img src="${song.artwork}" onerror="this.src='${DEFAULT_ART}'" alt="" />
             <div class="song-info">
-              <div class="song-title">${escapeHtml(song.title)}</div>
+              <div class="song-title">${escapeHtml(song.title)}${playing ? '<span class="eq-bars"><span></span><span></span><span></span></span>' : ''}</div>
               <div class="song-artist">${escapeHtml(song.artist)}</div>
             </div>
             <div class="song-actions">
+              <button type="button" style="background:none;border:none;font-size:16px;cursor:pointer;padding:2px 4px;" onclick="event.stopPropagation(); toggleLike('${song.id}', this)">${likedIds.includes(song.id) ? '❤️' : '🤍'}</button>
               <button class="dl-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); downloadByIndex(${i})">${saved ? '✓ Saved' : '⬇ Save'}</button>
             </div>
           </div>
@@ -1064,6 +1247,56 @@
       currentSong = currentQueue[currentIndex];
       playSong(currentSong); renderOnlineList(); renderOfflineList();
     }
+    function showLikedSongs(btn) {
+      document.querySelectorAll('#chips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('onlineTitle').innerText = '❤️ Liked Songs';
+      const likedList = onlineTracks.filter(t => likedIds.includes(t.id));
+      const listEl = document.getElementById('onlineList');
+      if (!likedList.length) {
+        listEl.innerHTML = '<div class="status">Abhi koi song Like nahi kiya hai.<br>Kisi bhi gaane ke ❤️ icon par tap karein.</div>';
+        return;
+      }
+      const prevTracks = onlineTracks;
+      onlineTracks = likedList;
+      document.getElementById('sourceBadge').innerText = `${likedList.length} Liked`;
+      renderOnlineList();
+    }
+
+    const SPEEDS = [1, 1.25, 1.5, 0.75];
+    let speedIdx = 0;
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      audio.playbackRate = SPEEDS[speedIdx];
+      const b = document.getElementById('speedBtn');
+      if (b) b.innerText = SPEEDS[speedIdx] + 'x Speed';
+      showToast('Playback speed: ' + SPEEDS[speedIdx] + 'x');
+    }
+
+    const SLEEP_MINS = [0, 15, 30, 45, 60];
+    let sleepIdx = 0;
+    let sleepTimerId = null;
+    function cycleSleepTimer() {
+      if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+      sleepIdx = (sleepIdx + 1) % SLEEP_MINS.length;
+      const mins = SLEEP_MINS[sleepIdx];
+      const b = document.getElementById('sleepBtn');
+      if (mins === 0) {
+        if (b) b.innerText = '🌙 Sleep Off';
+        showToast('Sleep timer band kiya gaya');
+      } else {
+        if (b) b.innerText = `🌙 ${mins}m`;
+        showToast(`Sleep timer: ${mins} min baad band hoga`);
+        sleepTimerId = setTimeout(() => {
+          audio.pause();
+          updatePlayButtons(false);
+          sleepIdx = 0;
+          if (b) b.innerText = '🌙 Sleep Off';
+          showToast('🌙 Sleep timer complete — Audio paused');
+        }, mins * 60 * 1000);
+      }
+    }
+
     function toggleShuffle() {
       isShuffle = !isShuffle;
       document.getElementById('shuffleBtn').style.color = isShuffle ? 'var(--accent)' : 'var(--muted)';
@@ -1188,7 +1421,7 @@
 
     // Init
     openDB().then(loadOfflineSongs);
-    searchAllSongs('Arijit Singh');
+    loadMixedFeed(true);
   </script>
 </body>
 </html>
