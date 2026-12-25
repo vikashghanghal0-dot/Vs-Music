@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vs Music" />
+  <link rel="manifest" href="manifest.json" />
   <title>Vs Music - Christmas Edition</title>
   <style>
     :root {
@@ -328,6 +334,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;">
         <span id="onlineVideoLabel" style="font-size:12px;font-weight:600;color:var(--xmas-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">Online Video</span>
+        <a id="dmDirectLink" href="#" target="_blank" class="dl-btn hidden" style="background:var(--xmas-red);color:#fff;border-color:var(--xmas-red);text-decoration:none;">Open ↗</a>
         <button id="saveOnlineVideoBtn" class="dl-btn hidden" onclick="saveCurrentOnlineVideo()" style="background:var(--accent);color:#000;border-color:var(--accent);">⬇ Save Offline</button>
         <button onclick="closeOnlineVideo()" style="background:none;border:none;color:var(--xmas-red);font-size:12px;font-weight:700;cursor:pointer;">Close ✕</button>
       </div>
@@ -705,6 +712,7 @@
         const res = await fetch(track.streamUrl);
         if (!res.ok) throw new Error('fail');
         const blob = await res.blob();
+        if (!blob || blob.size < 1000) throw new Error('Empty audio file');
         await saveTrackToDB({
           id: track.id,
           title: track.title,
@@ -802,24 +810,32 @@
           listEl.innerHTML = '<div class="status" style="padding:14px;">Is naam se koi video nahi mila. Kuch aur search karein.</div>';
           return;
         }
-        listEl.innerHTML = items.map(v => {
-          const safeTitle = escapeHtml(v.title);
+        listEl.innerHTML = '';
+        items.forEach(v => {
+          const safeTitle = escapeHtml(v.title || 'Untitled Video');
           const owner = escapeHtml(v['owner.screenname'] || 'Dailymotion');
           const thumb = v.thumbnail_240_url || DEFAULT_ART;
           const mins = v.duration ? Math.floor(v.duration / 60) + ':' + String(v.duration % 60).padStart(2, '0') : '';
-          return `
-            <div class="song-card" onclick="playDailymotionVideo('${v.id}', '${safeTitle.replace(/'/g, "\\'")}')">
-              <img src="${thumb}" onerror="this.src='${DEFAULT_ART}'" alt="" />
-              <div class="song-info">
-                <div class="song-title">${safeTitle}</div>
-                <div class="song-artist">${owner}${mins ? ' • ' + mins : ''}</div>
-              </div>
-              <div class="song-actions">
-                <button class="dl-btn" style="background:var(--accent);border-color:var(--accent);color:#000;">▶ Play</button>
-              </div>
+          const card = document.createElement('div');
+          card.className = 'song-card';
+          card.innerHTML = `
+            <img src="${thumb}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+            <div class="song-info">
+              <div class="song-title">${safeTitle}</div>
+              <div class="song-artist">${owner}${mins ? ' • ' + mins : ''}</div>
+            </div>
+            <div class="song-actions">
+              <button type="button" class="dl-btn" style="background:var(--accent);border-color:var(--accent);color:#000;">▶ Play</button>
             </div>
           `;
-        }).join('');
+          card.addEventListener('click', () => playDailymotionVideo(v.id, v.title || 'Dailymotion Video'));
+          const btn = card.querySelector('button');
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playDailymotionVideo(v.id, v.title || 'Dailymotion Video');
+          });
+          listEl.appendChild(card);
+        });
       } catch (e) {
         listEl.innerHTML = '<div class="status" style="padding:14px;">Videos load nahi hue. Live GitHub Pages link par try karein.</div>';
       }
@@ -833,6 +849,7 @@
       const iframe = document.getElementById('onlineVideoIframe');
       const mp4 = document.getElementById('onlineMp4Player');
       const label = document.getElementById('onlineVideoLabel');
+      const openBtn = document.getElementById('dmDirectLink');
 
       mp4.pause();
       mp4.src = '';
@@ -840,9 +857,14 @@
       iframe.classList.remove('hidden');
       iframe.src = `https://www.dailymotion.com/embed/video/${id}?autoplay=1`;
       label.innerText = title || 'Dailymotion Video';
+      if (openBtn) {
+        openBtn.href = `https://www.dailymotion.com/video/${id}`;
+        openBtn.classList.remove('hidden');
+      }
       document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
       box.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('▶ Playing: ' + (title || 'Video').slice(0, 22));
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function playOnlineVideoFromInput() {
@@ -989,7 +1011,11 @@
         audio.src = song.streamUrl;
         document.getElementById('fpSourceLabel').innerText = '🎄 VS MUSIC • FULL';
       }
-      audio.play().catch(() => {});
+      audio.play().catch((err) => {
+        console.error('Play error:', err);
+        showToast('Audio play nahi hua — file check karein ya dobara tap karein.');
+        updatePlayButtons(false);
+      });
       document.getElementById('miniPlayer').classList.remove('hidden');
       document.getElementById('miniImg').src = song.artwork || DEFAULT_ART;
       document.getElementById('miniTitle').innerText = song.title;
@@ -1150,6 +1176,15 @@
 
     function openFullPlayer() { document.getElementById('fullPlayer').classList.add('open'); }
     function closeFullPlayer() { document.getElementById('fullPlayer').classList.remove('open'); }
+
+    // Service Worker Registration for Offline App Loading & PWA Install
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(() => {
+          console.log('Vs Music SW registered');
+        }).catch(() => {});
+      });
+    }
 
     // Init
     openDB().then(loadOfflineSongs);

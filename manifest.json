@@ -1,0 +1,22 @@
+{
+  "name": "Vs Music - Christmas Edition",
+  "short_name": "Vs Music",
+  "description": "Online & Offline Music & Video Player powered by Vikash Ghanghal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f0d",
+  "theme_color": "#0b0f0d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%231DB954'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='96' font-weight='bold' fill='%23000'>VS</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231DB954'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='250' font-weight='bold' fill='%23000'>VS</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
