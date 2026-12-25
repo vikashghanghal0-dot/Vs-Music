@@ -1,0 +1,6 @@
+{
+  "appId": "com.vikash.vsmusic",
+  "appName": "Vs Music",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
