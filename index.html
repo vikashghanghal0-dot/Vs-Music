@@ -1587,5 +1587,14 @@
     drawVisualizer();
     loadMixedFeed(true);
   </script>
+  <script>
+  fetch('version.json')
+    .then(res => res.json())
+    .then(data => {
+      if (data.version && data.version !== '0.1.0') {
+        alert('नया वर्शन उपलब्ध है! कृपया ऐप अपडेट करें.');
+      }
+    });
+  </script>
 </body>
 </html>
