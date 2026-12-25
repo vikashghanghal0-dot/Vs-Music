@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vs-music-v13';
+const CACHE_NAME = 'vs-music-v20';
 const ASSETS = [
   './',
   './index.html',
