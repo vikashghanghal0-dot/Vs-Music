@@ -1,26 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>
-body {
-overflow-x: hidden;
-}
-  </style>
-  
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f0d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vs Music" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.json" />
   <title>Vs Music</title>
   <style>
     :root {
       --bg: #07090b;
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-hover: rgba(255, 255, 255, 0.12);
+      --surface: rgba(24, 28, 36, 0.92);
+      --surface-hover: rgba(36, 42, 54, 0.96);
       --glass-border: rgba(255, 255, 255, 0.12);
       --accent: #1ed760;
       --xmas-red: #e63946;
@@ -28,19 +24,111 @@ overflow-x: hidden;
       --text: #f8fafc;
       --muted: #a8b3bd;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
       background:
-        radial-gradient(circle at 10% 15%, rgba(30, 215, 96, 0.35) 0%, transparent 38%),
-        radial-gradient(circle at 90% 12%, rgba(236, 72, 153, 0.32) 0%, transparent 38%),
-        radial-gradient(circle at 80% 65%, rgba(56, 189, 248, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 18% 82%, rgba(255, 209, 102, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(30, 215, 96, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 90% 12%, rgba(236, 72, 153, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 80% 65%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
         #06080d;
-      background-attachment: fixed;
       color: var(--text);
       padding-bottom: 156px;
       min-height: 100vh;
     }
+    img, video, iframe { max-width: 100%; }
+
+    /* Smooth Branded Splash Screen */
+    #vsSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #141e19 0%, #06080d 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #vsSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #vsSplash img {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      margin-bottom: 14px;
+    }
+    #vsSplash .sp-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    #vsSplash .sp-sub {
+      font-size: 11px;
+      color: var(--xmas-gold);
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: 0.8px;
+    }
+    #vsSplash .sp-bar-wrap {
+      width: 130px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+      margin-top: 18px;
+    }
+    #vsSplash .sp-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--xmas-gold), var(--accent));
+      animation: spMove 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes spMove {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(130%); }
+    }
+
+    /* Floating Scroll-to-Top Button */
+    #topBtn {
+      position: fixed;
+      right: 14px;
+      bottom: 132px;
+      z-index: 28;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,209,102,0.5);
+      background: rgba(15, 20, 26, 0.94);
+      color: var(--xmas-gold);
+      font-size: 18px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    #topBtn.show { display: flex; }
+
     .admin-name-glow {
       font-size: 14px;
       font-weight: 900;
@@ -49,7 +137,7 @@ overflow-x: hidden;
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: adminShimmer 3s linear infinite;
+      animation: adminShimmer 3.5s linear infinite;
     }
     @keyframes adminShimmer {
       to { background-position: 200% center; }
@@ -65,7 +153,6 @@ overflow-x: hidden;
       margin-left: 5px;
       letter-spacing: 0.5px;
       vertical-align: middle;
-      box-shadow: 0 0 8px rgba(255, 209, 102, 0.5);
     }
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 6px; }
     .eq-bars span { width: 2.5px; background: var(--accent); border-radius: 2px; animation: eqPulse 0.8s ease-in-out infinite alternate; }
@@ -74,6 +161,7 @@ overflow-x: hidden;
     @keyframes eqPulse { from { height: 3px; } to { height: 12px; } }
     @keyframes vinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .fp-art.spinning img { animation: vinylSpin 14s linear infinite; }
+
     .fp-stage {
       position: relative;
       width: 100%;
@@ -87,7 +175,7 @@ overflow-x: hidden;
       display: flex;
       width: 200%;
       height: 100%;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .fp-slide {
       width: 50%;
@@ -100,10 +188,8 @@ overflow-x: hidden;
     .fp-lyrics-box {
       width: 100%;
       height: 100%;
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(20, 24, 32, 0.92);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 18px;
       padding: 14px;
       overflow-y: auto;
@@ -113,101 +199,79 @@ overflow-x: hidden;
       white-space: pre-wrap;
       text-align: center;
     }
-    .fp-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .fp-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: rgba(255,255,255,0.3); cursor: pointer;
-    }
+    .fp-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+    .fp-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; }
     .fp-dot.active { background: var(--accent); width: 18px; border-radius: 4px; }
 
-    /* Subtle Falling Snow */
-    .snow {
-      position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
-    }
-    .flake {
-      position: absolute; top: -10px; color: rgba(255,255,255,0.65); font-size: 12px;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(360deg); }
-    }
+    /* Lightweight Falling Snow (GPU-friendly, low lag) */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .flake { position: absolute; top: -12px; color: rgba(255,255,255,0.5); font-size: 11px; will-change: transform; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh); } }
 
     /* Top Powered-By Banner */
     .powered-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 -1px 0 rgba(255,255,255,0.18), 0 8px 24px rgba(0,0,0,0.35);
-      padding: 8px 14px; font-size: 12px; font-weight: 700; color: #fff;
-      letter-spacing: 0.2px; position: relative; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(14, 18, 24, 0.96);
+      padding: 8px 12px; font-size: 12px; font-weight: 700; color: #fff;
+      position: relative; z-index: 25;
       border-bottom: 1px solid rgba(255,209,102,0.35);
+      width: 100%;
     }
-    .pb-left { display: flex; align-items: center; gap: 10px; }
+    .pb-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .powered-bar img {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--xmas-gold); box-shadow: 0 0 14px rgba(255,209,102,0.55);
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--xmas-gold);
     }
-    .pb-links { display: flex; align-items: center; gap: 6px; }
+    .pb-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pb-btn {
       text-decoration: none; font-size: 11px; font-weight: 700; color: #fff;
       padding: 5px 9px; border-radius: 14px; display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
     }
     .pb-wa { background: #25D366; color: #000; }
-    .pb-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+    .pb-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #fff; }
 
-    /* Header */
+    /* Header (Fast, zero heavy blur lag) */
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-      padding: 12px 16px; border-bottom: 1px solid var(--glass-border);
+      background: rgba(9, 12, 16, 0.97);
+      padding: 11px 14px; border-bottom: 1px solid var(--glass-border);
+      width: 100%;
     }
     .brand-row {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
     }
-    .logo-wrap {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .logo-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .vs-logo {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
       background: linear-gradient(135deg, var(--xmas-red), #1DB954);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 17px; color: #fff;
-      box-shadow: 0 4px 12px rgba(29,185,84,0.35);
+      font-weight: 900; font-size: 16px; color: #fff;
+      border: 1.5px solid rgba(255,209,102,0.55);
       position: relative;
     }
-    .vs-logo .tree-badge {
-      position: absolute; top: -7px; right: -7px; font-size: 15px;
-    }
-    .brand-text h1 {
-      font-size: 20px; font-weight: 800; color: #fff; line-height: 1.1;
-    }
-    .brand-text small {
-      font-size: 10px; color: var(--xmas-gold); font-weight: 700; letter-spacing: 0.6px;
-    }
+    .vs-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text h1 { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .brand-text small { font-size: 10px; color: var(--xmas-gold); font-weight: 700; letter-spacing: 0.4px; }
     .xmas-pill {
-      font-size: 11px; font-weight: 700; background: rgba(255,209,102,0.15);
-      color: var(--xmas-gold); border: 1px solid rgba(255,209,102,0.4);
-      padding: 4px 9px; border-radius: 14px;
+      font-size: 11px; font-weight: 700; background: rgba(255,209,102,0.14);
+      color: var(--xmas-gold); border: 1px solid rgba(255,209,102,0.35);
+      padding: 5px 9px; border-radius: 14px; white-space: nowrap;
     }
 
-    .search-box { display: flex; gap: 8px; }
+    .search-box { display: flex; gap: 7px; width: 100%; }
     .search-box input {
-      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid var(--glass-border);
-      background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); color: #fff; font-size: 14px; outline: none;
+      flex: 1; min-width: 0; padding: 10px 14px; border-radius: 24px; border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 14px; outline: none;
     }
     .search-box button {
-      background: var(--accent); color: #000; font-weight: 800;
-      border: none; border-radius: 24px; padding: 0 18px; cursor: pointer;
+      background: var(--accent); color: #000; font-weight: 800; flex-shrink: 0;
+      border: none; border-radius: 24px; padding: 0 15px; cursor: pointer;
     }
 
     /* Upload Card */
     .upload-card {
-      margin: 12px 16px 6px; padding: 13px 14px; border-radius: 12px;
-      background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      margin: 12px 14px 6px; padding: 12px 13px; border-radius: 12px;
+      background: var(--surface);
       border: 1px solid rgba(30,215,96,0.4);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       position: relative; z-index: 10;
@@ -216,37 +280,41 @@ overflow-x: hidden;
     .upload-card small { color: var(--muted); font-size: 11px; }
     .upload-btn {
       background: var(--accent); color: #000; border: none; font-weight: 700;
-      padding: 8px 13px; border-radius: 18px; font-size: 12px; cursor: pointer; white-space: nowrap;
+      padding: 8px 12px; border-radius: 18px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
     /* Category Pills */
     .chips {
-      display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 4px; scrollbar-width: none;
-      position: relative; z-index: 10;
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px 4px; scrollbar-width: none;
+      position: relative; z-index: 10; width: 100%;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: rgba(255,255,255,0.07); backdrop-filter: blur(12px); color: #fff; padding: 7px 14px;
+      background: rgba(255,255,255,0.08); color: #fff; padding: 7px 14px; flex-shrink: 0;
       border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; border: 1px solid var(--glass-border);
     }
     .chip.active { background: var(--xmas-red); color: #fff; font-weight: 700; border-color: var(--xmas-gold); }
 
     /* Content */
     .section-title {
-      font-size: 16px; font-weight: 700; padding: 12px 16px 8px;
+      font-size: 15px; font-weight: 700; padding: 12px 14px 8px;
       display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 10;
     }
     .song-list {
-      display: flex; flex-direction: column; gap: 8px; padding: 0 16px; position: relative; z-index: 10;
+      display: flex; flex-direction: column; gap: 8px; padding: 0 14px; position: relative; z-index: 10; width: 100%;
     }
     .song-card {
-      display: flex; align-items: center; gap: 11px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05)); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); padding: 10px 11px; border-radius: 16px; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 8px 24px rgba(0,0,0,0.28); transition: transform 0.15s ease, background 0.15s ease;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      padding: 9px 10px; border-radius: 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: background 0.12s ease;
+      width: 100%; overflow: hidden;
     }
-    .song-card.playing { background: rgba(30, 215, 96, 0.16); border-color: rgba(30, 215, 96, 0.55); box-shadow: 0 0 18px rgba(30, 215, 96, 0.16); }
+    .song-card:active { background: var(--surface-hover); }
+    .song-card.playing { background: rgba(30, 215, 96, 0.16); border-color: rgba(30, 215, 96, 0.55); }
     .song-card img {
-      width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #262626;
+      width: 50px; height: 50px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #262626;
     }
     .song-info { flex: 1; min-width: 0; }
     .song-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -255,48 +323,50 @@ overflow-x: hidden;
       display: inline-block; font-size: 9px; background: rgba(29,185,84,0.2); color: var(--accent);
       padding: 2px 5px; border-radius: 4px; margin-left: 6px; font-weight: 700;
     }
-    .song-actions { display: flex; align-items: center; gap: 6px; }
+    .song-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .dl-btn {
       background: #243129; color: #fff; border: 1px solid #35473d;
-      font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 14px; cursor: pointer;
+      font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 14px; cursor: pointer; white-space: nowrap;
     }
     .dl-btn.saved { background: rgba(29,185,84,0.2); color: var(--accent); border-color: var(--accent); }
     .del-btn { background: none; border: none; color: var(--xmas-red); font-size: 16px; cursor: pointer; padding: 4px; }
 
-    .status { text-align: center; color: var(--muted); padding: 34px 20px; font-size: 14px; line-height: 1.5; }
+    .status { text-align: center; color: var(--muted); padding: 32px 18px; font-size: 14px; line-height: 1.5; }
     .toast {
       position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
       background: #1a241f; color: #fff; border: 1px solid var(--accent);
       padding: 8px 16px; border-radius: 20px; font-size: 12px; z-index: 100;
-      display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.7); white-space: nowrap;
+      display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.7); max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Mini Player */
     .mini-player {
       position: fixed; bottom: 58px; left: 8px; right: 8px; z-index: 30;
-      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.28); border-radius: 18px; padding: 9px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 30px rgba(0,0,0,0.45);
+      background: rgba(20, 26, 34, 0.97);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 8px 12px;
       display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.7); cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.65); cursor: pointer;
     }
-    .mini-player img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
+    .mini-player img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
     .mini-info { flex: 1; min-width: 0; }
     .mini-progress {
       position: absolute; bottom: 0; left: 10px; right: 10px; height: 2px; background: #333; border-radius: 2px; overflow: hidden;
     }
     .mini-progress-fill { height: 100%; width: 0%; background: var(--accent); }
     .mini-play {
-      background: var(--accent); color: #000; border: none; width: 34px; height: 34px;
+      background: var(--accent); color: #000; border: none; width: 34px; height: 34px; flex-shrink: 0;
       border-radius: 50%; font-size: 14px; font-weight: bold; cursor: pointer;
     }
 
     /* Bottom Navigation */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 30;
-      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(255,255,255,0.22);
+      background: rgba(11, 14, 19, 0.98);
+      border-top: 1px solid rgba(255,255,255,0.16);
       display: flex; justify-content: space-around; align-items: center;
     }
     nav button {
-      background: none; border: none; color: var(--muted);
+      background: none; border: none; color: var(--muted); flex: 1;
       font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
     nav button.active { color: #fff; font-weight: 700; }
@@ -306,99 +376,80 @@ overflow-x: hidden;
     .full-player {
       position: fixed; inset: 0; z-index: 50;
       background: linear-gradient(180deg, #2a181c 0%, #111c16 55%, #0b0f0d 100%);
-      display: none; flex-direction: column; padding: 20px; justify-content: space-between;
+      display: none; flex-direction: column; padding: 18px; justify-content: space-between;
+      overflow-y: auto;
     }
     .full-player.open { display: flex; }
     .fp-header { display: flex; justify-content: space-between; align-items: center; }
     .fp-art {
-      width: 100%; max-width: 280px; aspect-ratio: 1; border-radius: 18px;
-      margin: 14px auto; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      width: 100%; max-width: 260px; aspect-ratio: 1; border-radius: 18px;
+      margin: 12px auto; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,0.65);
       border: 2px solid rgba(255,209,102,0.25); overflow: hidden;
     }
     .fp-art img { width: 100%; height: 100%; object-fit: cover; }
     .fp-info { display: flex; justify-content: space-between; align-items: center; }
-    .fp-title { font-size: 20px; font-weight: 700; }
-    .fp-artist { font-size: 14px; color: var(--muted); margin-top: 4px; }
-    .fp-slider { margin: 16px 0 6px; }
+    .fp-title { font-size: 19px; font-weight: 700; }
+    .fp-artist { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .fp-slider { margin: 14px 0 6px; }
     .fp-slider input { width: 100%; accent-color: var(--accent); }
     .fp-times { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-    .fp-controls { display: flex; justify-content: space-around; align-items: center; margin: 16px 0; }
-    .fp-controls button { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+    .fp-controls { display: flex; justify-content: space-around; align-items: center; margin: 14px 0; }
+    .fp-controls button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
     .fp-controls .fp-main-play {
-      background: var(--accent); color: #000; width: 64px; height: 64px;
+      background: var(--accent); color: #000; width: 60px; height: 60px;
       border-radius: 50%; font-size: 24px; font-weight: bold;
     }
 
     .mood-grid {
-      display: flex; gap: 10px; overflow-x: auto; padding: 6px 16px 4px; scrollbar-width: none;
+      display: flex; gap: 10px; overflow-x: auto; padding: 6px 14px 4px; scrollbar-width: none; width: 100%;
     }
     .mood-grid::-webkit-scrollbar { display: none; }
     .mood-card {
-      flex-shrink: 0; min-width: 104px; padding: 10px 12px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
-      border: 1px solid rgba(255,255,255,0.22); cursor: pointer;
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      flex-shrink: 0; min-width: 96px; padding: 10px 11px; border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
       font-size: 12px; font-weight: 700; color: #fff; text-align: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
     }
     .mood-card span { display: block; font-size: 18px; margin-bottom: 3px; }
     #liveVisualizer {
       width: 100%; max-width: 280px; height: 42px; margin: 0 auto 4px; display: block;
       border-radius: 10px; opacity: 0.92;
     }
-    .lyric-line { padding: 3px 6px; border-radius: 8px; transition: all 0.25s ease; opacity: 0.55; }
-    .lyric-line.active {
-      opacity: 1; color: var(--accent); font-weight: 800; font-size: 15px;
-      background: rgba(30,215,96,0.14); transform: scale(1.03);
-    }
+
     .admin-modal-backdrop {
-      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.78);
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .admin-modal-backdrop.open { display: flex; }
     .admin-modal-card {
-      width: 100%; max-width: 320px; border-radius: 22px; padding: 22px 18px; text-align: center;
-      background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
-      border: 1px solid rgba(255,209,102,0.45);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
-    }
-
-
-    /* VIP Admin Card Modal */
-    .admin-modal-card {
       width: 100%; max-width: 340px; border-radius: 26px; padding: 26px 20px 22px; text-align: center;
       background:
-        radial-gradient(circle at 20% 0%, rgba(255, 209, 102, 0.25), transparent 55%),
-        radial-gradient(circle at 80% 100%, rgba(30, 215, 96, 0.20), transparent 55%),
-        linear-gradient(155deg, rgba(20, 24, 32, 0.92), rgba(10, 12, 18, 0.96));
+        radial-gradient(circle at 20% 0%, rgba(255, 209, 102, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(30, 215, 96, 0.18), transparent 55%),
+        linear-gradient(155deg, rgba(20, 24, 32, 0.98), rgba(10, 12, 18, 0.99));
       border: 1.5px solid rgba(255, 209, 102, 0.6);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75), 0 0 28px rgba(255, 209, 102, 0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
       position: relative; overflow: hidden;
     }
     .vip-crown-pill {
       display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1.2px;
       padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
       background: linear-gradient(90deg, #ffd166, #f59e0b, #ffd166);
-      color: #000; box-shadow: 0 0 14px rgba(255,209,102,0.5);
+      color: #000;
     }
     .vip-avatar-ring {
       width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%; padding: 3px;
       background: conic-gradient(from 0deg, #ffd166, #1ed760, #ec4899, #38bdf8, #ffd166);
-      box-shadow: 0 0 24px rgba(255,209,102,0.45);
     }
     .vip-avatar-ring img {
       width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
       border: 3px solid #0b0e14;
     }
-    .vip-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 14px;
-    }
+    .vip-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 14px; }
     .vip-btn {
       text-decoration: none; font-size: 12px; font-weight: 800; padding: 10px 12px;
       border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px;
       border: 1px solid rgba(255,255,255,0.18); cursor: pointer; color: #fff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
     }
     .vip-btn-full { grid-column: 1 / -1; }
     .vip-wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #041b0c; }
@@ -418,22 +469,32 @@ overflow-x: hidden;
     }
     .car-btn-play {
       background: var(--accent); color: #000; border: none; font-weight: 900; font-size: 40px;
-      border-radius: 32px; padding: 26px 0; box-shadow: 0 0 28px rgba(30,215,96,0.45);
+      border-radius: 32px; padding: 26px 0;
     }
-
-    .hidden { display: none !important; }
+        .hidden { display: none !important; }
   </style>
 </head>
 <body>
+
+  <!-- Smooth Branded Splash Screen -->
+  <div id="vsSplash">
+    <img src="logo.png" alt="VS Music" onerror="this.style.display='none'" />
+    <div class="sp-title">Vs Music</div>
+    <div class="sp-sub">🎄 CHRISTMAS EDITION</div>
+    <div class="sp-bar-wrap"><div class="sp-bar"></div></div>
+  </div>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button id="topBtn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Upar jayein">↑</button>
 
   <div class="snow" id="snow"></div>
   <div id="toast" class="toast"></div>
 
   <!-- Top Powered By Bar with Vikash Ghanghal Photo -->
-    <div class="powered-bar">
+  <div class="powered-bar">
     <div class="pb-left" onclick="openAdminModal()" style="cursor:pointer;" title="Admin Info">
       <img src="data:image/jpeg;base64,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" alt="Vikash Ghanghal" />
-      <div style="line-height:1.2;">
+      <div style="line-height:1.2;min-width:0;">
         <div style="font-size:10px;color:#e2e8f0;font-weight:600;">Powered by<span class="admin-badge">👑 ADMIN</span></div>
         <div class="admin-name-glow">Vikash Ghanghal</div>
       </div>
@@ -447,17 +508,23 @@ overflow-x: hidden;
   <header>
     <div class="brand-row">
       <div class="logo-wrap">
-        <div class="vs-logo">VS<span class="tree-badge">🎄</span></div>
+        <div class="vs-logo">
+          <img src="logo.png" alt="VS" onerror="this.remove();this.parentElement.innerText='VS';" />
+        </div>
         <div class="brand-text">
           <h1>Vs Music</h1>
           <small>🎄 CHRISTMAS EDITION</small>
         </div>
       </div>
-      <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="xmas-pill" onclick="loadMixedFeed(true)" title="Refresh Songs" style="cursor:pointer;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">↻</button><button type="button" class="xmas-pill" onclick="cycleTheme()" style="cursor:pointer;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">🎨 Theme</button><button type="button" class="xmas-pill" onclick="shareApp()" style="cursor:pointer;background:rgba(30,215,96,0.2);color:var(--accent);border-color:var(--accent);">↗ Share</button></div>
+      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+        <button type="button" class="xmas-pill" onclick="loadMixedFeed(true)" title="Refresh Songs" style="cursor:pointer;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">↻</button>
+        <button type="button" class="xmas-pill" onclick="cycleTheme()" style="cursor:pointer;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">🎨</button>
+        <button type="button" class="xmas-pill" onclick="shareApp()" style="cursor:pointer;background:rgba(30,215,96,0.2);color:var(--accent);border-color:var(--accent);">↗ Share</button>
+      </div>
     </div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Koi bhi song search karein ya mic dabayein..." />
-      <button type="button" onclick="startVoiceSearch()" title="Voice Search" style="background:rgba(255,255,255,0.14);color:#fff;padding:0 12px;font-size:16px;">🎤</button>
+      <input type="text" id="searchInput" placeholder="Koi bhi song search karein..." />
+      <button type="button" onclick="startVoiceSearch()" title="Voice Search" style="background:rgba(255,255,255,0.14);color:#fff;padding:0 11px;font-size:16px;">🎤</button>
       <button onclick="doSearch()">Search</button>
     </div>
     <div id="searchHistoryRow" class="hidden" style="display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none;"></div>
@@ -477,7 +544,7 @@ overflow-x: hidden;
       <button class="chip" onclick="showLikedSongs(this)">❤️ Liked</button>
       <button class="chip" onclick="showPlaylistsModal(this)">➕ Playlists</button>
     </div>
-    <div style="padding:6px 16px 0;">
+    <div style="padding:6px 14px 0;">
       <div style="font-size:12px;font-weight:700;color:var(--xmas-gold);margin-bottom:4px;">🎛 Quick Moods</div>
     </div>
     <div class="mood-grid">
@@ -487,7 +554,7 @@ overflow-x: hidden;
       <div class="mood-card" onclick="searchAllSongs('Sad Hindi Songs')"><span>🌧️</span>Sad</div>
       <div class="mood-card" onclick="searchAllSongs('90s Hindi Classics')"><span>📻</span>90s Hits</div>
     </div>
-    <div id="recentSection" class="hidden" style="padding:8px 16px 0;">
+    <div id="recentSection" class="hidden" style="padding:8px 14px 0;">
       <div style="font-size:12px;font-weight:700;color:var(--xmas-gold);margin-bottom:6px;">🕒 Recently Played</div>
       <div id="recentRow" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;"></div>
     </div>
@@ -498,7 +565,7 @@ overflow-x: hidden;
     <div id="onlineList" class="song-list">
       <div class="status">Songs load ho rahe hain...</div>
     </div>
-    <div id="loadMoreWrap" style="padding:12px 16px 4px; text-align:center; position:relative; z-index:10;" class="hidden">
+    <div id="loadMoreWrap" style="padding:12px 14px 4px; text-align:center; position:relative; z-index:10;" class="hidden">
       <button type="button" onclick="loadMoreFeedSongs()" style="background:rgba(29,185,84,0.18); color:var(--accent); border:1px solid var(--accent); padding:10px 22px; border-radius:24px; font-size:13px; font-weight:700; cursor:pointer; width:100%;">+ Aur Naye Songs Load Karein</button>
     </div>
   </div>
@@ -528,15 +595,15 @@ overflow-x: hidden;
     <div id="offlineList" class="song-list"></div>
   </div>
 
-  <!-- Video Songs View (Local MP4 Player + Direct YouTube Launcher) -->
+  <!-- Video Songs View -->
   <div id="videoView" class="hidden">
     <div class="section-title">
       <span id="videoTitle">🎬 Video Songs (In-App)</span>
       <span style="font-size:11px;color:var(--xmas-gold);font-weight:600;">Dailymotion + Local</span>
     </div>
-    <div style="padding:0 16px 8px; position:relative; z-index:10;">
+    <div style="padding:0 14px 8px; position:relative; z-index:10;">
       <div class="search-box">
-        <input type="text" id="dmSearchInput" placeholder="Video song search karein (e.g. Arijit Singh, Punjabi)..." />
+        <input type="text" id="dmSearchInput" placeholder="Video song search karein..." />
         <button onclick="searchDailymotionVideos()">Find</button>
       </div>
     </div>
@@ -549,15 +616,15 @@ overflow-x: hidden;
       <button class="upload-btn" style="background:var(--xmas-red);color:#fff;" onclick="document.getElementById('videoFileInput').click()">+ Add Video</button>
       <input type="file" id="videoFileInput" accept="video/*" class="hidden" onchange="playLocalVideo(this.files[0])" />
     </div>
-    <div style="padding:6px 16px 4px; position:relative; z-index:10;">
+    <div style="padding:6px 14px 4px; position:relative; z-index:10;">
       <div class="search-box">
-        <input type="text" id="onlineVideoUrlInput" placeholder="YouTube link ya direct MP4 video link paste karein..." />
+        <input type="text" id="onlineVideoUrlInput" placeholder="YouTube ya direct MP4 link paste karein..." />
         <button onclick="playOnlineVideoFromInput()">Play</button>
       </div>
     </div>
 
-    <div id="onlineVideoBox" class="hidden" style="padding:8px 16px 12px; position:relative; z-index:10;">
-      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;box-shadow:0 8px 20px rgba(0,0,0,0.6);">
+    <div id="onlineVideoBox" class="hidden" style="padding:8px 14px 12px; position:relative; z-index:10;">
+      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;">
         <iframe id="onlineVideoIframe" class="hidden" src="" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <video id="onlineMp4Player" class="hidden" controls playsinline style="width:100%;height:100%;object-fit:contain;"></video>
       </div>
@@ -569,8 +636,8 @@ overflow-x: hidden;
       </div>
     </div>
 
-    <div id="localVideoBox" class="hidden" style="padding:4px 16px 12px; position:relative; z-index:10;">
-      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;box-shadow:0 8px 20px rgba(0,0,0,0.6);">
+    <div id="localVideoBox" class="hidden" style="padding:4px 14px 12px; position:relative; z-index:10;">
+      <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2b3c32;">
         <video id="localVideoPlayer" controls playsinline style="width:100%;height:100%;object-fit:contain;"></video>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -586,7 +653,7 @@ overflow-x: hidden;
     </div>
   </div>
 
-  <!-- Movies View (Bollywood & South Hindi Dubbed) -->
+  <!-- Movies View -->
   <div id="moviesView" class="hidden">
     <div class="section-title">
       <span>🍿 Bollywood & South Movies</span>
@@ -597,9 +664,9 @@ overflow-x: hidden;
       <button class="chip" onclick="renderMovies('south', this)">South Hindi Dubbed</button>
       <button class="chip" onclick="renderMovies('old', this)">Old Classics</button>
     </div>
-    <div style="padding:8px 16px 6px; position:relative; z-index:10;">
+    <div style="padding:8px 14px 6px; position:relative; z-index:10;">
       <div class="search-box">
-        <input type="text" id="movieSearchInput" placeholder="Movie ka naam likhein (e.g. KGF, Pushpa, Hera Pheri)..." />
+        <input type="text" id="movieSearchInput" placeholder="Movie ka naam likhein (e.g. KGF, Pushpa)..." />
         <button onclick="searchMovieYT()">Find</button>
       </div>
     </div>
@@ -608,7 +675,7 @@ overflow-x: hidden;
 
   <!-- Mini Player -->
   <div class="mini-player hidden" id="miniPlayer" onclick="openFullPlayer()">
-    <img id="miniImg" src="" alt="" />
+    <img id="miniImg" src="logo.png" onerror="this.src=DEFAULT_ART" alt="" />
     <div class="mini-info">
       <div id="miniTitle" class="song-title">Track</div>
       <div id="miniArtist" class="song-artist">Artist</div>
@@ -638,13 +705,13 @@ overflow-x: hidden;
     <div class="fp-header">
       <button style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer" onclick="closeFullPlayer()">⌄</button>
       <span id="fpSourceLabel" style="font-size:12px;color:var(--xmas-gold);letter-spacing:1px;font-weight:700;">VS MUSIC</span>
-      <button id="fpDlBtn" class="dl-btn" onclick="saveCurrentToOffline()">⬇ Save</button>
+            <button id="fpDlBtn" class="dl-btn" onclick="saveCurrentToOffline()">⬇ Save</button>
     </div>
 
     <div class="fp-stage" id="fpStage">
       <div class="fp-slides" id="fpSlides">
         <div class="fp-slide">
-          <div id="fpArtWrap" class="fp-art" style="margin:0;width:255px;height:255px;border-radius:50%;"></div>
+          <div id="fpArtWrap" class="fp-art" style="margin:0;width:245px;height:245px;border-radius:50%;"></div>
         </div>
         <div class="fp-slide">
           <div id="fpLyricsBox" class="fp-lyrics-box">
@@ -676,7 +743,7 @@ overflow-x: hidden;
           <span style="font-size:12px;">🔊</span>
         </div>
       </div>
-      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:8px;">
         <button type="button" id="eqBtn" class="dl-btn" onclick="cycleEQ()" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">🎚 EQ: Normal</button>
         <button type="button" id="speedBtn" class="dl-btn" onclick="cycleSpeed()" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">1x Speed</button>
         <button type="button" id="sleepBtn" class="dl-btn" onclick="cycleSleepTimer()" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">🌙 Sleep Off</button>
@@ -737,16 +804,26 @@ overflow-x: hidden;
   <audio id="audio"></audio>
 
   <script>
-    // Light snowfall effect
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const sp = document.getElementById('vsSplash');
+        if (sp) sp.classList.add('hide');
+      }, 850);
+    });
+
+    window.addEventListener('scroll', () => {
+      const tb = document.getElementById('topBtn');
+      if (tb) tb.classList.toggle('show', window.scrollY > 360);
+    }, { passive: true });
+
     const snowEl = document.getElementById('snow');
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 10; i++) {
       const f = document.createElement('div');
       f.className = 'flake';
-      f.innerText = i % 3 === 0 ? '❄' : '•';
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.animationDuration = (6 + Math.random() * 8) + 's';
-      f.style.animationDelay = Math.random() * 5 + 's';
-      f.style.fontSize = (8 + Math.random() * 8) + 'px';
+      f.innerText = i % 2 === 0 ? '❄' : '•';
+      f.style.left = (Math.random() * 96) + 'vw';
+      f.style.animationDuration = (8 + Math.random() * 7) + 's';
+      f.style.animationDelay = Math.random() * 4 + 's';
       snowEl.appendChild(f);
     }
 
@@ -768,6 +845,7 @@ overflow-x: hidden;
     let isShuffle = false;
     let isRepeat = false;
     let likedIds = JSON.parse(localStorage.getItem('vsMusicLikes') || '[]');
+
     function toggleLike(id, btn) {
       if (likedIds.includes(id)) {
         likedIds = likedIds.filter(x => x !== id);
@@ -801,10 +879,9 @@ overflow-x: hidden;
       t.innerText = msg;
       t.style.display = 'block';
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
-    // --- IndexedDB for Offline Storage ---
     const DB_NAME = 'VsMusicOfflineDB';
     const STORE_NAME = 'songs';
     let db = null;
@@ -854,9 +931,7 @@ overflow-x: hidden;
       });
     }
 
-    function isSavedOffline(id) {
-      return offlineTracks.some(t => t.id === id);
-    }
+    function isSavedOffline(id) { return offlineTracks.some(t => t.id === id); }
 
     async function handleLocalFiles(files) {
       if (!files || !files.length) return;
@@ -866,12 +941,8 @@ overflow-x: hidden;
         const cleanName = file.name.replace(/\.[^/.]+$/, '');
         await saveTrackToDB({
           id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          title: cleanName,
-          artist: 'Local MP3 • Offline',
-          artwork: DEFAULT_ART,
-          blob: file,
-          isOffline: true,
-          savedAt: Date.now()
+          title: cleanName, artist: 'Local MP3 • Offline', artwork: DEFAULT_ART,
+          blob: file, isOffline: true, savedAt: Date.now()
         });
         added++;
       }
@@ -888,13 +959,8 @@ overflow-x: hidden;
         const cleanName = file.name.replace(/\.[^/.]+$/, '');
         await saveTrackToDB({
           id: 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          title: cleanName,
-          artist: 'Saved Video • Offline',
-          artwork: DEFAULT_ART,
-          blob: file,
-          mediaType: 'video',
-          isOffline: true,
-          savedAt: Date.now()
+          title: cleanName, artist: 'Saved Video • Offline', artwork: DEFAULT_ART,
+          blob: file, mediaType: 'video', isOffline: true, savedAt: Date.now()
         });
         added++;
       }
@@ -914,20 +980,13 @@ overflow-x: hidden;
         const blob = await res.blob();
         const name = url.split('/').pop().split('?')[0] || ('Online Video ' + new Date().toLocaleDateString());
         await saveTrackToDB({
-          id: 'vid_url_' + Date.now(),
-          title: name.replace(/\.[^/.]+$/, ''),
-          artist: 'Online Video • Offline',
-          artwork: DEFAULT_ART,
-          blob: blob,
-          mediaType: 'video',
-          isOffline: true,
-          savedAt: Date.now()
+                    id: 'vid_url_' + Date.now(), title: name.replace(/\.[^/.]+$/, ''),
+          artist: 'Online Video • Offline', artwork: DEFAULT_ART,
+          blob: blob, mediaType: 'video', isOffline: true, savedAt: Date.now()
         });
         await loadOfflineSongs();
         showToast('✅ Video Offline save ho gaya!');
-      } catch (e) {
-        showToast('Is link ko direct save karna blocked hai.');
-      }
+      } catch (e) { showToast('Is link ko direct save karna blocked hai.'); }
     }
 
     const FEED_QUERIES = [
@@ -939,15 +998,12 @@ overflow-x: hidden;
     let feedQueryIdx = 0;
 
     function deduplicateTracks(tracks) {
-      const seenIds = new Set();
-      const seenKeys = new Set();
+      const seenIds = new Set(), seenKeys = new Set();
       return tracks.filter(t => {
         const id = t.id || '';
         const key = ((t.title || '').toLowerCase().trim() + '|' + (t.artist || '').toLowerCase().split(',')[0].trim());
         if (seenIds.has(id) || seenKeys.has(key)) return false;
-        seenIds.add(id);
-        seenKeys.add(key);
-        return true;
+        seenIds.add(id); seenKeys.add(key); return true;
       });
     }
 
@@ -960,21 +1016,16 @@ overflow-x: hidden;
           const results = (json.data && (json.data.results || json.data)) || [];
           if (Array.isArray(results) && results.length > 0) {
             const mapped = results.map(item => {
-              const dlArr = item.downloadUrl || [];
-              const bestAudio = dlArr[dlArr.length - 1] || {};
-              const imgArr = item.image || [];
-              const bestImg = imgArr[imgArr.length - 1] || {};
+              const dlArr = item.downloadUrl || [], bestAudio = dlArr[dlArr.length - 1] || {};
+              const imgArr = item.image || [], bestImg = imgArr[imgArr.length - 1] || {};
               const artists = item.artists && item.artists.primary
                 ? item.artists.primary.map(a => a.name).join(', ')
                 : (item.primaryArtists || 'Unknown Artist');
               return {
                 id: 'saavn_' + item.id,
                 title: (item.name || item.title || 'Untitled').replace(/&quot;/g, '"').replace(/&#039;/g, "'"),
-                artist: artists,
-                artwork: bestImg.url || bestImg.link || DEFAULT_ART,
-                streamUrl: bestAudio.url || bestAudio.link || '',
-                isOffline: false,
-                source: 'Full'
+                artist: artists, artwork: bestImg.url || bestImg.link || DEFAULT_ART,
+                streamUrl: bestAudio.url || bestAudio.link || '', isOffline: false, source: 'Full'
               };
             }).filter(t => t.streamUrl);
             if (mapped.length > 0) return mapped;
@@ -985,49 +1036,29 @@ overflow-x: hidden;
     }
 
     async function loadMixedFeed(reset = false) {
-      const listEl = document.getElementById('onlineList');
-      const wrap = document.getElementById('loadMoreWrap');
+      const listEl = document.getElementById('onlineList'), wrap = document.getElementById('loadMoreWrap');
       document.getElementById('onlineTitle').innerText = '🔥 All Mix (No Repeat)';
-      if (reset) {
-        feedQueryIdx = 0;
-        onlineTracks = [];
-        listEl.innerHTML = '<div class="status">🎄 Sabhi mix songs load ho rahe hain...</div>';
-      }
+      if (reset) { feedQueryIdx = 0; onlineTracks = []; listEl.innerHTML = '<div class="status">🎄 Sabhi mix songs load ho rahe hain...</div>'; }
       const batch = FEED_QUERIES.slice(feedQueryIdx, feedQueryIdx + 4);
       feedQueryIdx += 4;
-      if (!batch.length) {
-        showToast('Saare mix songs load ho chuke hain!');
-        if (wrap) wrap.classList.add('hidden');
-        return;
-      }
+      if (!batch.length) { showToast('Saare mix songs load ho chuke hain!'); if (wrap) wrap.classList.add('hidden'); return; }
       const results = await Promise.all(batch.map(q => fetchTracksForQuery(q)));
-      const combined = onlineTracks.concat(...results);
-      onlineTracks = deduplicateTracks(combined);
+      onlineTracks = deduplicateTracks(onlineTracks.concat(...results));
       if (onlineTracks.length > 0) {
         document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Unique Songs`;
         renderOnlineList();
         if (wrap) wrap.classList.toggle('hidden', feedQueryIdx >= FEED_QUERIES.length);
       } else {
-        applyTheme(themeIdx);
-    renderSearchHistory();
-    renderRecentRow();
-    drawVisualizer();
-    loadMixedFeed(true);
+        listEl.innerHTML = `<div class="status">Internet nahi mil raha.<br><br><button type="button" class="upload-btn" onclick="switchTab('offline')">📥 Offline Library Kholein</button></div>`;
       }
     }
 
-    function loadMoreFeedSongs() {
-      showToast('Aur naye songs load ho rahe hain...');
-      loadMixedFeed(false);
-    }
+    function loadMoreFeedSongs() { showToast('Aur naye songs load ho rahe hain...'); loadMixedFeed(false); }
 
-    // --- Multi-API Search: JioSaavn (Full Bollywood/Punjabi/Haryanvi) -> Audius Fallback ---
     async function searchAllSongs(query) {
       const listEl = document.getElementById('onlineList');
       document.getElementById('onlineTitle').innerText = query;
       listEl.innerHTML = '<div class="status">🎄 Songs search ho rahe hain...</div>';
-
-      // 1) Try JioSaavn public API endpoints
       for (const base of SAAVN_APIS) {
         try {
           const res = await fetch(base + encodeURIComponent(query));
@@ -1036,146 +1067,90 @@ overflow-x: hidden;
           const results = (json.data && (json.data.results || json.data)) || [];
           if (Array.isArray(results) && results.length > 0) {
             const mapped = results.map(item => {
-              const dlArr = item.downloadUrl || [];
-              const bestAudio = dlArr[dlArr.length - 1] || {};
-              const imgArr = item.image || [];
-              const bestImg = imgArr[imgArr.length - 1] || {};
+              const dlArr = item.downloadUrl || [], bestAudio = dlArr[dlArr.length - 1] || {};
+              const imgArr = item.image || [], bestImg = imgArr[imgArr.length - 1] || {};
               const artists = item.artists && item.artists.primary
                 ? item.artists.primary.map(a => a.name).join(', ')
                 : (item.primaryArtists || 'Unknown Artist');
               return {
                 id: 'saavn_' + item.id,
                 title: (item.name || item.title || 'Untitled').replace(/&quot;/g, '"').replace(/&#039;/g, "'"),
-                artist: artists,
-                artwork: bestImg.url || bestImg.link || DEFAULT_ART,
-                streamUrl: bestAudio.url || bestAudio.link || '',
-                isOffline: false,
-                source: 'Full'
+                artist: artists, artwork: bestImg.url || bestImg.link || DEFAULT_ART,
+                streamUrl: bestAudio.url || bestAudio.link || '', isOffline: false, source: 'Full'
               };
             }).filter(t => t.streamUrl);
-
             if (mapped.length > 0) {
               onlineTracks = deduplicateTracks(mapped);
               document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Full Songs`;
               const lmw = document.getElementById('loadMoreWrap'); if (lmw) lmw.classList.add('hidden');
-              renderOnlineList();
-              return;
+              renderOnlineList(); return;
             }
           }
         } catch (e) {}
       }
-
-      // 2) Fallback: Audius Full-Length Audio API
       try {
-        const url = `${AUDIUS_HOST}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=VsMusic`;
-        const res = await fetch(url);
+        const res = await fetch(`${AUDIUS_HOST}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=VsMusic`);
         if (res.ok) {
-          const json = await res.json();
-          const items = json.data || [];
+          const json = await res.json(), items = json.data || [];
           if (items.length > 0) {
             onlineTracks = items.slice(0, 40).map(item => ({
-              id: 'audius_' + item.id,
-              title: item.title || 'Untitled',
+              id: 'audius_' + item.id, title: item.title || 'Untitled',
               artist: (item.user && item.user.name) ? item.user.name : 'Unknown Artist',
               artwork: (item.artwork && (item.artwork['480x480'] || item.artwork['150x150'])) || DEFAULT_ART,
-              streamUrl: `${AUDIUS_HOST}/v1/tracks/${item.id}/stream?app_name=VsMusic`,
-              isOffline: false,
-              source: 'Full'
+              streamUrl: `${AUDIUS_HOST}/v1/tracks/${item.id}/stream?app_name=VsMusic`, isOffline: false, source: 'Full'
             }));
             document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Audius`;
-            renderOnlineList();
-            return;
+            renderOnlineList(); return;
           }
         }
       } catch (e) {}
-
-      // 3) Fallback: iTunes JSONP (Huge Bollywood/Punjabi/English catalog)
       const cbName = 'vsItunesCb_' + Date.now();
       window[cbName] = function(data) {
         delete window[cbName];
         const items = (data && data.results ? data.results : []).filter(s => s.trackName);
         if (items.length > 0) {
           onlineTracks = items.map(s => ({
-            id: 'itunes_' + s.trackId,
-            title: s.trackName,
-            artist: s.artistName,
+            id: 'itunes_' + s.trackId, title: s.trackName, artist: s.artistName,
             artwork: (s.artworkUrl100 || DEFAULT_ART).replace('100x100', '300x300'),
-            streamUrl: s.previewUrl || '',
-            isOffline: false,
-            source: 'Preview'
+            streamUrl: s.previewUrl || '', isOffline: false, source: 'Preview'
           }));
           document.getElementById('sourceBadge').innerText = `${onlineTracks.length} Songs`;
-          renderOnlineList();
-          renderVideoList();
-          return;
+          renderOnlineList(); renderVideoList(); return;
         }
         listEl.innerHTML = '<div class="status">Songs load nahi hue.<br>Internet check karein ya <b>Offline tab</b> mein apne MP3 add karein.</div>';
       };
       const sc = document.createElement('script');
       sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=50&country=IN&callback=${cbName}`;
-      sc.onerror = () => {
-        delete window[cbName];
-        listEl.innerHTML = '<div class="status">Songs load nahi hue.<br>Internet check karein ya <b>Offline tab</b> mein apne MP3 add karein.</div>';
-      };
+      sc.onerror = () => { delete window[cbName]; listEl.innerHTML = '<div class="status">Songs load nahi hue.<br>Internet check karein ya <b>Offline tab</b> mein apne MP3 add karein.</div>'; };
       document.body.appendChild(sc);
     }
 
     async function downloadTrackOffline(track) {
       if (!track || track.isOffline) return;
-      if (isSavedOffline(track.id)) {
-        showToast('Pehle se Offline saved hai!');
-        return;
-      }
+      if (isSavedOffline(track.id)) { showToast('Pehle se Offline saved hai!'); return; }
       showToast('Download ho raha hai...');
       try {
         const res = await fetch(track.streamUrl);
         if (!res.ok) throw new Error('fail');
         const blob = await res.blob();
         if (!blob || blob.size < 1000) throw new Error('Empty audio file');
-        await saveTrackToDB({
-          id: track.id,
-          title: track.title,
-          artist: track.artist,
-          artwork: track.artwork,
-          blob: blob,
-          isOffline: true,
-          savedAt: Date.now()
-        });
-        await loadOfflineSongs();
-        renderOnlineList();
-        updateFpSaveBtn();
-      updateMediaSession(song);
+        await saveTrackToDB({ id: track.id, title: track.title, artist: track.artist, artwork: track.artwork, blob, isOffline: true, savedAt: Date.now() });
+        await loadOfflineSongs(); renderOnlineList(); updateFpSaveBtn(); updateMediaSession(track);
         showToast('✅ Saved! Ab offline sunein.');
-      } catch (err) {
-        showToast('Download blocked/failed. Internet check karein.');
-      }
+      } catch (err) { showToast('Download blocked/failed. Internet check karein.'); }
     }
 
-    async function removeOfflineSong(id) {
-      await deleteTrackFromDB(id);
-      await loadOfflineSongs();
-      renderOnlineList();
-      showToast('Offline se hata diya gaya.');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
+    async function removeOfflineSong(id) { await deleteTrackFromDB(id); await loadOfflineSongs(); renderOnlineList(); showToast('Offline se hata diya gaya.'); }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s])); }
 
     function renderOnlineList() {
       const listEl = document.getElementById('onlineList');
-      if (!onlineTracks.length) {
-        listEl.innerHTML = '<div class="status">Koi gaana nahi mila.</div>';
-        return;
-      }
+      if (!onlineTracks.length) { listEl.innerHTML = '<div class="status">Koi gaana nahi mila.</div>'; return; }
       listEl.innerHTML = onlineTracks.map((song, i) => {
-        const playing = currentSong && currentSong.id === song.id;
-        const saved = isSavedOffline(song.id);
+        const playing = currentSong && currentSong.id === song.id, saved = isSavedOffline(song.id);
         return `
           <div class="song-card ${playing ? 'playing' : ''}" onclick="playFromQueue('online', ${i})">
-            <img src="${song.artwork}" onerror="this.src='${DEFAULT_ART}'" alt="" />
+            <img src="${song.artwork}" loading="lazy" onerror="this.src='${DEFAULT_ART}'" alt="" />
             <div class="song-info">
               <div class="song-title">${escapeHtml(song.title)}${playing ? '<span class="eq-bars"><span></span><span></span><span></span></span>' : ''}</div>
               <div class="song-artist">${escapeHtml(song.artist)}</div>
@@ -1183,10 +1158,9 @@ overflow-x: hidden;
             <div class="song-actions">
               <button type="button" style="background:none;border:none;font-size:16px;cursor:pointer;padding:2px 4px;" onclick="event.stopPropagation(); toggleLike('${song.id}', this)">${likedIds.includes(song.id) ? '❤️' : '🤍'}</button>
               <button type="button" title="Add to Playlist" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:12px;font-weight:800;border-radius:50%;width:24px;height:24px;cursor:pointer;" onclick="event.stopPropagation(); addSongToPlaylistByIndex(${i})">+</button>
-              <button class="dl-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); downloadByIndex(${i})">${saved ? '✓ Saved' : '⬇ Save'}</button>
+              <button class="dl-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); downloadByIndex(${i})">${saved ? '✓' : '⬇'}</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
       renderVideoList();
     }
@@ -1194,22 +1168,13 @@ overflow-x: hidden;
     function renderVideoList() {
       const vList = document.getElementById('videoList');
       if (!vList) return;
-      if (!onlineTracks.length) {
-        vList.innerHTML = '<div class="status">Video songs ke liye upar Search karein.</div>';
-        return;
-      }
+      if (!onlineTracks.length) { vList.innerHTML = '<div class="status">Video songs ke liye upar Search karein.</div>'; return; }
       vList.innerHTML = onlineTracks.map((song, i) => `
         <div class="song-card" onclick="playVideoSong(${i})">
-          <img src="${song.artwork}" onerror="this.src='${DEFAULT_ART}'" alt="" />
-          <div class="song-info">
-            <div class="song-title">${escapeHtml(song.title)}</div>
-            <div class="song-artist">${escapeHtml(song.artist)}</div>
-          </div>
-          <div class="song-actions">
-            <button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Video</button>
-          </div>
-        </div>
-      `).join('');
+          <img src="${song.artwork}" loading="lazy" onerror="this.src='${DEFAULT_ART}'" alt="" />
+          <div class="song-info"><div class="song-title">${escapeHtml(song.title)}</div><div class="song-artist">${escapeHtml(song.artist)}</div></div>
+          <div class="song-actions"><button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Video</button></div>
+        </div>`).join('');
     }
 
     function extractYouTubeId(url) {
@@ -1223,68 +1188,32 @@ overflow-x: hidden;
       const listEl = document.getElementById('dmVideoList');
       listEl.innerHTML = '<div class="status" style="padding:14px;">🎬 In-app videos search ho rahe hain...</div>';
       try {
-        const url = `https://api.dailymotion.com/videos?search=${encodeURIComponent(q)}&limit=15&fields=id,title,thumbnail_240_url,owner.screenname,duration`;
-        const res = await fetch(url);
+        const res = await fetch(`https://api.dailymotion.com/videos?search=${encodeURIComponent(q)}&limit=15&fields=id,title,thumbnail_240_url,owner.screenname,duration`);
         if (!res.ok) throw new Error('fail');
-        const json = await res.json();
-        const items = json.list || [];
-        if (!items.length) {
-          listEl.innerHTML = '<div class="status" style="padding:14px;">Is naam se koi video nahi mila. Kuch aur search karein.</div>';
-          return;
-        }
+        const items = (await res.json()).list || [];
+        if (!items.length) { listEl.innerHTML = '<div class="status" style="padding:14px;">Is naam se koi video nahi mila.</div>'; return; }
         listEl.innerHTML = '';
         items.forEach(v => {
-          const safeTitle = escapeHtml(v.title || 'Untitled Video');
-          const owner = escapeHtml(v['owner.screenname'] || 'Dailymotion');
-          const thumb = v.thumbnail_240_url || DEFAULT_ART;
-          const mins = v.duration ? Math.floor(v.duration / 60) + ':' + String(v.duration % 60).padStart(2, '0') : '';
-          const card = document.createElement('div');
-          card.className = 'song-card';
-          card.innerHTML = `
-            <img src="${thumb}" onerror="this.src='${DEFAULT_ART}'" alt="" />
-            <div class="song-info">
-              <div class="song-title">${safeTitle}</div>
-              <div class="song-artist">${owner}${mins ? ' • ' + mins : ''}</div>
-            </div>
-            <div class="song-actions">
-              <button type="button" class="dl-btn" style="background:var(--accent);border-color:var(--accent);color:#000;">▶ Play</button>
-            </div>
-          `;
+          const safeTitle = escapeHtml(v.title || 'Untitled Video'), owner = escapeHtml(v['owner.screenname'] || 'Dailymotion');
+          const thumb = v.thumbnail_240_url || DEFAULT_ART, mins = v.duration ? Math.floor(v.duration / 60) + ':' + String(v.duration % 60).padStart(2, '0') : '';
+          const card = document.createElement('div'); card.className = 'song-card';
+          card.innerHTML = `<img src="${thumb}" loading="lazy" onerror="this.src='${DEFAULT_ART}'" alt="" /><div class="song-info"><div class="song-title">${safeTitle}</div><div class="song-artist">${owner}${mins ? ' • ' + mins : ''}</div></div><div class="song-actions"><button type="button" class="dl-btn" style="background:var(--accent);border-color:var(--accent);color:#000;">▶ Play</button></div>`;
           card.addEventListener('click', () => playDailymotionVideo(v.id, v.title || 'Dailymotion Video'));
-          const btn = card.querySelector('button');
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            playDailymotionVideo(v.id, v.title || 'Dailymotion Video');
-          });
+          card.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); playDailymotionVideo(v.id, v.title || 'Dailymotion Video'); });
           listEl.appendChild(card);
         });
-      } catch (e) {
-        listEl.innerHTML = '<div class="status" style="padding:14px;">Videos load nahi hue. Live GitHub Pages link par try karein.</div>';
-      }
+      } catch (e) { listEl.innerHTML = '<div class="status" style="padding:14px;">Videos load nahi hue. Internet check karein.</div>'; }
     }
 
     function playDailymotionVideo(id, title) {
-      audio.pause();
-      updatePlayButtons(false);
-      closeLocalVideo();
-      const box = document.getElementById('onlineVideoBox');
-      const iframe = document.getElementById('onlineVideoIframe');
-      const mp4 = document.getElementById('onlineMp4Player');
-      const label = document.getElementById('onlineVideoLabel');
-      const openBtn = document.getElementById('dmDirectLink');
-
-      mp4.pause();
-      mp4.src = '';
-      mp4.classList.add('hidden');
-      iframe.classList.remove('hidden');
-      iframe.src = `https://www.dailymotion.com/embed/video/${id}?autoplay=1`;
+      audio.pause(); updatePlayButtons(false); closeLocalVideo();
+      const box = document.getElementById('onlineVideoBox'), iframe = document.getElementById('onlineVideoIframe');
+      const mp4 = document.getElementById('onlineMp4Player'), label = document.getElementById('onlineVideoLabel'), openBtn = document.getElementById('dmDirectLink');
+      mp4.pause(); mp4.src = ''; mp4.classList.add('hidden');
+      iframe.classList.remove('hidden'); iframe.src = `https://www.dailymotion.com/embed/video/${id}?autoplay=1`;
       label.innerText = title || 'Dailymotion Video';
-      if (openBtn) {
-        openBtn.href = `https://www.dailymotion.com/video/${id}`;
-        openBtn.classList.remove('hidden');
-      }
-      document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
-      box.classList.remove('hidden');
+      if (openBtn) { openBtn.href = `https://www.dailymotion.com/video/${id}`; openBtn.classList.remove('hidden'); }
+      document.getElementById('saveOnlineVideoBtn').classList.add('hidden'); box.classList.remove('hidden');
       showToast('▶ Playing: ' + (title || 'Video').slice(0, 22));
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1292,152 +1221,89 @@ overflow-x: hidden;
     function playOnlineVideoFromInput() {
       const raw = document.getElementById('onlineVideoUrlInput').value.trim();
       if (!raw) { showToast('Pehle koi video link paste karein.'); return; }
-      audio.pause();
-      updatePlayButtons(false);
-      closeLocalVideo();
-
-      const ytId = extractYouTubeId(raw);
-      const box = document.getElementById('onlineVideoBox');
-      const iframe = document.getElementById('onlineVideoIframe');
-      const mp4 = document.getElementById('onlineMp4Player');
-      const label = document.getElementById('onlineVideoLabel');
-
+      audio.pause(); updatePlayButtons(false); closeLocalVideo();
+      const ytId = extractYouTubeId(raw), box = document.getElementById('onlineVideoBox');
+      const iframe = document.getElementById('onlineVideoIframe'), mp4 = document.getElementById('onlineMp4Player'), label = document.getElementById('onlineVideoLabel');
       box.classList.remove('hidden');
       if (ytId) {
-        mp4.pause();
-        mp4.src = '';
-        mp4.classList.add('hidden');
-        iframe.classList.remove('hidden');
-        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
-        label.innerText = 'YouTube Online Video';
-        document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
+        mp4.pause(); mp4.src = ''; mp4.classList.add('hidden');
+        iframe.classList.remove('hidden'); iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+        label.innerText = 'YouTube Online Video'; document.getElementById('saveOnlineVideoBtn').classList.add('hidden');
       } else {
-        iframe.src = '';
-        iframe.classList.add('hidden');
-        mp4.classList.remove('hidden');
-        mp4.src = raw;
-        mp4.play().catch(() => {});
-        label.innerText = 'Direct Online Video';
-        document.getElementById('saveOnlineVideoBtn').classList.remove('hidden');
+        iframe.src = ''; iframe.classList.add('hidden'); mp4.classList.remove('hidden'); mp4.src = raw; mp4.play().catch(() => {});
+        label.innerText = 'Direct Online Video'; document.getElementById('saveOnlineVideoBtn').classList.remove('hidden');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeOnlineVideo() {
-      const iframe = document.getElementById('onlineVideoIframe');
-      const mp4 = document.getElementById('onlineMp4Player');
-      iframe.src = '';
-      mp4.pause();
-      mp4.src = '';
+      document.getElementById('onlineVideoIframe').src = '';
+      const mp4 = document.getElementById('onlineMp4Player'); mp4.pause(); mp4.src = '';
       document.getElementById('onlineVideoBox').classList.add('hidden');
     }
 
     let localVideoUrl = null;
     function playLocalVideo(file) {
-      if (!file) return;
-      audio.pause();
-      updatePlayButtons(false);
+      if (!file) return; audio.pause(); updatePlayButtons(false);
       if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
       localVideoUrl = URL.createObjectURL(file);
-      const player = document.getElementById('localVideoPlayer');
-      player.src = localVideoUrl;
+      const player = document.getElementById('localVideoPlayer'); player.src = localVideoUrl;
       document.getElementById('localVideoName').innerText = file.name.replace(/\.[^/.]+$/, '');
-      document.getElementById('localVideoBox').classList.remove('hidden');
-      player.play().catch(() => {});
+      document.getElementById('localVideoBox').classList.remove('hidden'); player.play().catch(() => {});
       document.getElementById('videoFileInput').value = '';
     }
 
     function playOfflineVideo(i) {
-      const vid = offlineTracks[i];
-      if (!vid || !vid.blob) return;
-      audio.pause();
-      updatePlayButtons(false);
-      closeOnlineVideo();
+      const vid = offlineTracks[i]; if (!vid || !vid.blob) return;
+      audio.pause(); updatePlayButtons(false); closeOnlineVideo();
       if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
       localVideoUrl = URL.createObjectURL(vid.blob);
-      const player = document.getElementById('localVideoPlayer');
-      player.src = localVideoUrl;
+      const player = document.getElementById('localVideoPlayer'); player.src = localVideoUrl;
       document.getElementById('localVideoName').innerText = vid.title;
-      document.getElementById('localVideoBox').classList.remove('hidden');
-      switchTab('video');
-      player.play().catch(() => {});
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('localVideoBox').classList.remove('hidden'); switchTab('video');
+      player.play().catch(() => {}); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeLocalVideo() {
-      const player = document.getElementById('localVideoPlayer');
-      player.pause();
-      player.src = '';
+      const player = document.getElementById('localVideoPlayer'); player.pause(); player.src = '';
       document.getElementById('localVideoBox').classList.add('hidden');
       if (localVideoUrl) { URL.revokeObjectURL(localVideoUrl); localVideoUrl = null; }
     }
 
     function playVideoSong(i) {
-      const song = onlineTracks[i];
-      if (!song) return;
-      audio.pause();
-      updatePlayButtons(false);
-      const q = encodeURIComponent(song.title + ' ' + song.artist + ' official video song');
-      window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank');
+      const song = onlineTracks[i]; if (!song) return;
+      audio.pause(); updatePlayButtons(false);
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(song.title + ' ' + song.artist + ' official video song')}`, '_blank');
     }
 
     function renderOfflineList() {
       const listEl = document.getElementById('offlineList');
-      if (!offlineTracks.length) {
-        listEl.innerHTML = '<div class="status">Abhi koi offline song nahi hai.<br>Online se <b>⬇ Save</b> karein ya <b>+ Add MP3</b> dabayein.</div>';
-        return;
-      }
+      if (!offlineTracks.length) { listEl.innerHTML = '<div class="status">Abhi koi offline song nahi hai.<br>Online se <b>⬇ Save</b> karein ya <b>+ Add MP3</b> dabayein.</div>'; return; }
       listEl.innerHTML = offlineTracks.map((song, i) => {
-        const isVid = song.mediaType === 'video';
-        const playing = !isVid && currentSong && currentSong.id === song.id;
+        const isVid = song.mediaType === 'video', playing = !isVid && currentSong && currentSong.id === song.id;
         const clickFn = isVid ? `playOfflineVideo(${i})` : `playFromQueue('offline', ${i})`;
         const badge = isVid ? '<span class="badge-tag" style="background:rgba(230,57,70,0.22);color:#ff6b78;">VIDEO • OFFLINE</span>' : '<span class="badge-tag">OFFLINE</span>';
-        const icon = isVid
-          ? '<div style="width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎬</div>'
-          : `<img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" alt="" />`;
-        return `
-          <div class="song-card ${playing ? 'playing' : ''}" onclick="${clickFn}">
-            ${icon}
-            <div class="song-info">
-              <div class="song-title">${escapeHtml(song.title)}${badge}</div>
-              <div class="song-artist">${escapeHtml(song.artist)}</div>
-            </div>
-            <div class="song-actions">
-              <button class="del-btn" onclick="event.stopPropagation(); removeOfflineSong('${song.id}')">🗑</button>
-            </div>
-          </div>
-        `;
+        const icon = isVid ? '<div style="width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎬</div>' : `<img src="${song.artwork || DEFAULT_ART}" loading="lazy" onerror="this.src='${DEFAULT_ART}'" alt="" />`;
+        return `<div class="song-card ${playing ? 'playing' : ''}" onclick="${clickFn}">${icon}<div class="song-info"><div class="song-title">${escapeHtml(song.title)}${badge}</div><div class="song-artist">${escapeHtml(song.artist)}</div></div><div class="song-actions"><button class="del-btn" onclick="event.stopPropagation(); removeOfflineSong('${song.id}')">🗑</button></div></div>`;
       }).join('');
     }
 
-    function downloadByIndex(i) {
-      if (onlineTracks[i]) downloadTrackOffline(onlineTracks[i]);
-    }
-
+    function downloadByIndex(i) { if (onlineTracks[i]) downloadTrackOffline(onlineTracks[i]); }
     function playFromQueue(source, index) {
       currentQueue = source === 'offline' ? [...offlineTracks] : [...onlineTracks];
-      currentIndex = index;
-      currentSong = currentQueue[index];
-      playSong(currentSong);
-      renderOnlineList();
-      renderOfflineList();
-    }
+      currentIndex = index; currentSong = currentQueue[index]; playSong(currentSong);
+      renderOnlineList(); renderOfflineList();
+     }
 
     function playSong(song) {
       if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
       if (song.isOffline && song.blob) {
-        currentBlobUrl = URL.createObjectURL(song.blob);
-        audio.src = currentBlobUrl;
+        currentBlobUrl = URL.createObjectURL(song.blob); audio.src = currentBlobUrl;
         document.getElementById('fpSourceLabel').innerText = 'OFFLINE • VS MUSIC';
       } else {
-        audio.src = song.streamUrl;
-        document.getElementById('fpSourceLabel').innerText = '🎄 VS MUSIC • FULL';
+        audio.src = song.streamUrl; document.getElementById('fpSourceLabel').innerText = '🎄 VS MUSIC • FULL';
       }
-      audio.play().catch((err) => {
-        console.error('Play error:', err);
-        showToast('Audio play nahi hua — file check karein ya dobara tap karein.');
-        updatePlayButtons(false);
-      });
+      audio.play().catch(() => { showToast('Audio play nahi hua — dobara tap karein.'); updatePlayButtons(false); });
       document.getElementById('miniPlayer').classList.remove('hidden');
       document.getElementById('miniImg').src = song.artwork || DEFAULT_ART;
       document.getElementById('miniTitle').innerText = song.title;
@@ -1445,125 +1311,58 @@ overflow-x: hidden;
       document.getElementById('fpArtWrap').innerHTML = `<img src="${song.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" />`;
       document.getElementById('fpTitle').innerText = song.title;
       document.getElementById('fpArtist').innerText = song.artist;
-      updatePlayButtons(true);
-      updateFpSaveBtn();
-      addToRecent(song);
+      updatePlayButtons(true); updateFpSaveBtn(); updateMediaSession(song); addToRecent(song);
       if (fpSlideIdx === 1) fetchLyricsForSong(song);
     }
 
     function updateFpSaveBtn() {
-      const btn = document.getElementById('fpDlBtn');
-      if (!currentSong) return;
-      if (currentSong.isOffline || isSavedOffline(currentSong.id)) {
-        btn.innerText = '✓ Offline'; btn.classList.add('saved');
-      } else {
-        btn.innerText = '⬇ Save'; btn.classList.remove('saved');
-      }
+      const btn = document.getElementById('fpDlBtn'); if (!currentSong) return;
+      if (currentSong.isOffline || isSavedOffline(currentSong.id)) { btn.innerText = '✓ Offline'; btn.classList.add('saved'); }
+      else { btn.innerText = '⬇ Save'; btn.classList.remove('saved'); }
     }
-
-    function saveCurrentToOffline() {
-      if (!currentSong || currentSong.isOffline) return;
-      downloadTrackOffline(currentSong);
-    }
-
-    function togglePlay() {
-      if (!audio.src) return;
-      if (audio.paused) { audio.play(); updatePlayButtons(true); }
-      else { audio.pause(); updatePlayButtons(false); }
-    }
+    function saveCurrentToOffline() { if (currentSong && !currentSong.isOffline) downloadTrackOffline(currentSong); }
+    function togglePlay() { if (!audio.src) return; if (audio.paused) { audio.play(); updatePlayButtons(true); } else { audio.pause(); updatePlayButtons(false); } }
     function updatePlayButtons(isPlaying) {
       document.getElementById('miniPlayBtn').innerText = isPlaying ? '⏸' : '▶';
       document.getElementById('fpPlayBtn').innerText = isPlaying ? '⏸' : '▶';
-      const art = document.getElementById('fpArtWrap');
-      if (art) art.classList.toggle('spinning', !!isPlaying);
+      const art = document.getElementById('fpArtWrap'); if (art) art.classList.toggle('spinning', !!isPlaying);
       if (typeof syncCarMode === 'function') syncCarMode();
     }
+    function nextSong() { if (!currentQueue.length) return; currentIndex = isShuffle ? Math.floor(Math.random() * currentQueue.length) : (currentIndex + 1) % currentQueue.length; currentSong = currentQueue[currentIndex]; playSong(currentSong); renderOnlineList(); renderOfflineList(); }
+    function prevSong() { if (!currentQueue.length) return; currentIndex = (currentIndex - 1 + currentQueue.length) % currentQueue.length; currentSong = currentQueue[currentIndex]; playSong(currentSong); renderOnlineList(); renderOfflineList(); }
 
-    function nextSong() {
-      if (!currentQueue.length) return;
-      currentIndex = isShuffle ? Math.floor(Math.random() * currentQueue.length) : (currentIndex + 1) % currentQueue.length;
-      currentSong = currentQueue[currentIndex];
-      playSong(currentSong); renderOnlineList(); renderOfflineList();
-    }
-    function prevSong() {
-      if (!currentQueue.length) return;
-      currentIndex = (currentIndex - 1 + currentQueue.length) % currentQueue.length;
-      currentSong = currentQueue[currentIndex];
-      playSong(currentSong); renderOnlineList(); renderOfflineList();
-    }
     function showLikedSongs(btn) {
       document.querySelectorAll('#chips .chip').forEach(c => c.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.getElementById('onlineTitle').innerText = '❤️ Liked Songs';
       const likedList = onlineTracks.filter(t => likedIds.includes(t.id));
-      const listEl = document.getElementById('onlineList');
-      if (!likedList.length) {
-        listEl.innerHTML = '<div class="status">Abhi koi song Like nahi kiya hai.<br>Kisi bhi gaane ke ❤️ icon par tap karein.</div>';
-        return;
-      }
-      const prevTracks = onlineTracks;
-      onlineTracks = likedList;
-      document.getElementById('sourceBadge').innerText = `${likedList.length} Liked`;
-      renderOnlineList();
+      if (!likedList.length) { document.getElementById('onlineList').innerHTML = '<div class="status">Abhi koi song Like nahi kiya hai.</div>'; return; }
+      onlineTracks = likedList; document.getElementById('sourceBadge').innerText = `${likedList.length} Liked`; renderOnlineList();
     }
 
-    const SPEEDS = [1, 1.25, 1.5, 0.75];
-    let speedIdx = 0;
-    function cycleSpeed() {
-      speedIdx = (speedIdx + 1) % SPEEDS.length;
-      audio.playbackRate = SPEEDS[speedIdx];
-      const b = document.getElementById('speedBtn');
-      if (b) b.innerText = SPEEDS[speedIdx] + 'x Speed';
-      showToast('Playback speed: ' + SPEEDS[speedIdx] + 'x');
-    }
-
-    const SLEEP_MINS = [0, 15, 30, 45, 60];
-    let sleepIdx = 0;
-    let sleepTimerId = null;
+    const SPEEDS = [1, 1.25, 1.5, 0.75]; let speedIdx = 0;
+    function cycleSpeed() { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; document.getElementById('speedBtn').innerText = SPEEDS[speedIdx] + 'x Speed'; showToast('Speed: ' + SPEEDS[speedIdx] + 'x'); }
+    const SLEEP_MINS = [0, 15, 30, 45, 60]; let sleepIdx = 0, sleepTimerId = null;
     function cycleSleepTimer() {
       if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
-      sleepIdx = (sleepIdx + 1) % SLEEP_MINS.length;
-      const mins = SLEEP_MINS[sleepIdx];
-      const b = document.getElementById('sleepBtn');
-      if (mins === 0) {
-        if (b) b.innerText = '🌙 Sleep Off';
-        showToast('Sleep timer band kiya gaya');
-      } else {
-        if (b) b.innerText = `🌙 ${mins}m`;
-        showToast(`Sleep timer: ${mins} min baad band hoga`);
-        sleepTimerId = setTimeout(() => {
-          audio.pause();
-          updatePlayButtons(false);
-          sleepIdx = 0;
-          if (b) b.innerText = '🌙 Sleep Off';
-          showToast('🌙 Sleep timer complete — Audio paused');
-        }, mins * 60 * 1000);
-      }
+      sleepIdx = (sleepIdx + 1) % SLEEP_MINS.length; const mins = SLEEP_MINS[sleepIdx], b = document.getElementById('sleepBtn');
+      if (mins === 0) { b.innerText = '🌙 Sleep Off'; showToast('Sleep timer band'); }
+      else { b.innerText = `🌙 ${mins}m`; showToast(`Sleep timer: ${mins}m`); sleepTimerId = setTimeout(() => { audio.pause(); updatePlayButtons(false); sleepIdx = 0; b.innerText = '🌙 Sleep Off'; }, mins * 60 * 1000); }
     }
 
-    // --- v14 Extra Features ---
     function shareApp() {
-      const url = 'https://vikashghanghal0-dot.github.io/Vs-Music/';
-      const text = '🎵 Suno free full Bollywood, Punjabi & Haryanvi songs + offline mode on Vs Music (by Vikash Ghanghal): ' + url;
-      if (navigator.share) {
-        navigator.share({ title: 'Vs Music', text, url }).catch(() => {});
-      } else {
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-      }
+      const url = 'https://vikashghanghal0-dot.github.io/Vs-Music/', text = '🎵 Suno free full Bollywood, Punjabi & Haryanvi songs on Vs Music: ' + url;
+      if (navigator.share) navigator.share({ title: 'Vs Music', text, url }).catch(() => {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     }
 
     function startVoiceSearch() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showToast('Voice search is browser mein supported nahi hai.'); return; }
-      const rec = new SR();
-      rec.lang = 'hi-IN';
+      if (!SR) { showToast('Voice search supported nahi hai.'); return; }
+      const rec = new SR(); rec.lang = 'hi-IN';
       rec.onstart = () => showToast('🎤 Boliye, kaunsa gaana sunna hai?');
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        document.getElementById('searchInput').value = transcript;
-        doSearch();
-      };
-      rec.onerror = () => showToast('Voice samajh nahi aayi, dobara try karein.');
+      rec.onresult = (e) => { document.getElementById('searchInput').value = e.results[0][0].transcript; doSearch(); };
+      rec.onerror = () => showToast('Voice samajh nahi aayi.');
       rec.start();
     }
 
@@ -1575,187 +1374,75 @@ overflow-x: hidden;
       renderRecentRow();
     }
     function renderRecentRow() {
-      const sec = document.getElementById('recentSection');
-      const row = document.getElementById('recentRow');
-      if (!sec || !row) return;
+      const sec = document.getElementById('recentSection'), row = document.getElementById('recentRow'); if (!sec || !row) return;
       if (!recentTracks.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
-      row.innerHTML = recentTracks.map((t, i) => `
-        <div onclick="playRecent(${i})" style="flex-shrink:0;width:72px;text-align:center;cursor:pointer;">
-          <img src="${t.artwork || DEFAULT_ART}" onerror="this.src='${DEFAULT_ART}'" style="width:68px;height:68px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,0.2);" />
-          <div style="font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;">${escapeHtml(t.title)}</div>
-        </div>
-      `).join('');
+      row.innerHTML = recentTracks.map((t, i) => `<div onclick="playRecent(${i})" style="flex-shrink:0;width:72px;text-align:center;cursor:pointer;"><img src="${t.artwork || DEFAULT_ART}" loading="lazy" onerror="this.src='${DEFAULT_ART}'" style="width:68px;height:68px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,0.2);" /><div style="font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;">${escapeHtml(t.title)}</div></div>`).join('');
     }
     function playRecent(i) {
-      const s = recentTracks[i];
-      if (!s) return;
-      if (s.isOffline) {
-        const idx = offlineTracks.findIndex(x => x.id === s.id);
-        if (idx >= 0) { playFromQueue('offline', idx); return; }
-      }
-      currentQueue = [s, ...onlineTracks];
-      currentIndex = 0;
-      currentSong = s;
-      playSong(s);
+      const s = recentTracks[i]; if (!s) return;
+      if (s.isOffline) { const idx = offlineTracks.findIndex(x => x.id === s.id); if (idx >= 0) { playFromQueue('offline', idx); return; } }
+      currentQueue = [s, ...onlineTracks]; currentIndex = 0; currentSong = s; playSong(s);
     }
 
-    // Custom Playlists
     let customPlaylists = JSON.parse(localStorage.getItem('vsMusicPlaylists') || '{}');
     function showPlaylistsModal(btn) {
-      document.querySelectorAll('#chips .chip').forEach(c => c.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const names = Object.keys(customPlaylists);
-      const listEl = document.getElementById('onlineList');
+      document.querySelectorAll('#chips .chip').forEach(c => c.classList.remove('active')); if (btn) btn.classList.add('active');
+      const names = Object.keys(customPlaylists), listEl = document.getElementById('onlineList');
       document.getElementById('onlineTitle').innerText = '📂 My Playlists';
       let htmlOut = `<div class="upload-card" style="margin:0 0 8px;"><div><p><strong>Nayi Playlist Banayein</strong></p><small>Apni pasand ke gaane group karein</small></div><button class="upload-btn" onclick="createPlaylist()">+ New</button></div>`;
-      if (!names.length) {
-        htmlOut += '<div class="status">Abhi koi custom playlist nahi hai. Upar <b>+ New</b> se banayein!</div>';
-      } else {
-        htmlOut += names.map(name => `
-          <div class="song-card" onclick="openPlaylist('${escapeHtml(name)}')">
-            <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1ed760,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:20px;">🎶</div>
-            <div class="song-info"><div class="song-title">${escapeHtml(name)}</div><div class="song-artist">${customPlaylists[name].length} songs</div></div>
-            <button class="del-btn" onclick="event.stopPropagation(); deletePlaylist('${escapeHtml(name)}')">🗑</button>
-          </div>
-        `).join('');
-      }
+      htmlOut += !names.length ? '<div class="status">Abhi koi playlist nahi hai.</div>' : names.map(name => `<div class="song-card" onclick="openPlaylist('${escapeHtml(name)}')"><div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1ed760,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:20px;">🎶</div><div class="song-info"><div class="song-title">${escapeHtml(name)}</div><div class="song-artist">${customPlaylists[name].length} songs</div></div><button class="del-btn" onclick="event.stopPropagation(); deletePlaylist('${escapeHtml(name)}')">🗑</button></div>`).join('');
       listEl.innerHTML = htmlOut;
     }
-    function createPlaylist() {
-      const name = prompt('Playlist ka naam likhein (e.g. Gym, Sad, Party):');
-      if (!name || !name.trim()) return;
-      const clean = name.trim();
-      if (!customPlaylists[clean]) customPlaylists[clean] = [];
-      localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists));
-      showToast('Playlist ban gayi: ' + clean);
-      showPlaylistsModal();
-    }
-    function deletePlaylist(name) {
-      delete customPlaylists[name];
-      localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists));
-      showPlaylistsModal();
-    }
-    function openPlaylist(name) {
-      const songs = customPlaylists[name] || [];
-      document.getElementById('onlineTitle').innerText = '📂 ' + name;
-      if (!songs.length) {
-        document.getElementById('onlineList').innerHTML = '<div class="status">Is playlist mein abhi koi gaana nahi hai.</div>';
-        return;
-      }
-      onlineTracks = songs;
-      renderOnlineList();
-    }
+    function createPlaylist() { const name = prompt('Playlist ka naam likhein:'); if (!name || !name.trim()) return; customPlaylists[name.trim()] = customPlaylists[name.trim()] || []; localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists)); showPlaylistsModal(); }
+    function deletePlaylist(name) { delete customPlaylists[name]; localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists)); showPlaylistsModal(); }
+    function openPlaylist(name) { const songs = customPlaylists[name] || []; document.getElementById('onlineTitle').innerText = '📂 ' + name; if (!songs.length) { document.getElementById('onlineList').innerHTML = '<div class="status">Khali playlist.</div>'; return; } onlineTracks = songs; renderOnlineList(); }
 
-    // Admin Modal
-    // --- v20 Unique Features: A-B Loop, 8D Spatial Audio (Offline), Car Mode ---
     let abA = null, abB = null;
     function cycleABLoop() {
       const btn = document.getElementById('loopABBtn');
-      if (abA === null) {
-        abA = audio.currentTime || 0;
-        if (btn) btn.innerText = '🔁 A: ' + formatTime(abA);
-        showToast('A point set: ' + formatTime(abA));
-      } else if (abB === null) {
-        abB = audio.currentTime || (abA + 10);
-        if (abB <= abA) abB = abA + 5;
-        if (btn) btn.innerText = '🔁 ' + formatTime(abA) + '-' + formatTime(abB);
-        showToast('A-B Loop ON');
-      } else {
-        abA = null; abB = null;
-        if (btn) btn.innerText = '🔁 A-B Off';
-        showToast('A-B Loop OFF');
-      }
+      if (abA === null) { abA = audio.currentTime || 0; btn.innerText = '🔁 A: ' + formatTime(abA); }
+      else if (abB === null) { abB = Math.max((audio.currentTime || 0), abA + 5); btn.innerText = '🔁 ' + formatTime(abA) + '-' + formatTime(abB); }
+      else { abA = null; abB = null; btn.innerText = '🔁 A-B Off'; }
     }
 
-    let is8D = false;
-    let pannerNode = null, panTimer = null;
+    let is8D = false, pannerNode = null, panTimer = null;
     function toggle8D() {
       const btn = document.getElementById('mode8DBtn');
-      if (!currentSong || !currentSong.isOffline) {
-        showToast('8D Audio Offline MP3 songs par kaam karta hai');
-        return;
-      }
+      if (!currentSong || !currentSong.isOffline) { showToast('8D Audio Offline MP3 par kaam karta hai'); return; }
       is8D = !is8D;
       if (is8D) {
-        initAudioFX();
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        try {
-          if (!pannerNode && audioCtx && audioCtx.createStereoPanner) {
-            pannerNode = audioCtx.createStereoPanner();
-            trebleFilter.disconnect();
-            trebleFilter.connect(pannerNode);
-            pannerNode.connect(analyser);
-          }
-          let angle = 0;
-          clearInterval(panTimer);
-          panTimer = setInterval(() => {
-            if (pannerNode && is8D && !audio.paused) {
-              angle += 0.08;
-              pannerNode.pan.value = Math.sin(angle);
-            }
-          }, 80);
-        } catch (e) {}
-        if (btn) btn.innerText = '🎧 8D ON';
-        showToast('🎧 8D Spatial Audio ON');
-      } else {
-        clearInterval(panTimer);
-        if (pannerNode) pannerNode.pan.value = 0;
-        if (btn) btn.innerText = '🎧 8D Off';
-        showToast('8D Audio OFF');
-      }
+        initAudioFX(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        try { if (!pannerNode && audioCtx && audioCtx.createStereoPanner) { pannerNode = audioCtx.createStereoPanner(); trebleFilter.disconnect(); trebleFilter.connect(pannerNode); pannerNode.connect(analyser); } let angle = 0; clearInterval(panTimer); panTimer = setInterval(() => { if (pannerNode && is8D && !audio.paused) { angle += 0.08; pannerNode.pan.value = Math.sin(angle); } }, 80); } catch (e) {}
+        btn.innerText = '🎧 8D ON';
+      } else { clearInterval(panTimer); if (pannerNode) pannerNode.pan.value = 0; btn.innerText = '🎧 8D Off'; }
     }
 
-    function openCarMode() {
-      document.getElementById('carMode').classList.add('open');
-      syncCarMode();
-    }
+    function openCarMode() { document.getElementById('carMode').classList.add('open'); syncCarMode(); }
     function closeCarMode() { document.getElementById('carMode').classList.remove('open'); }
     function syncCarMode() {
-      const t = document.getElementById('carTitle');
-      const a = document.getElementById('carArtist');
-      const b = document.getElementById('carPlayBtn');
-      if (t) t.innerText = currentSong ? currentSong.title : 'No Song Playing';
-      if (a) a.innerText = currentSong ? currentSong.artist : 'Vs Music';
-      if (b) b.innerText = audio.paused ? '▶' : '⏸';
+      document.getElementById('carTitle').innerText = currentSong ? currentSong.title : 'No Song Playing';
+      document.getElementById('carArtist').innerText = currentSong ? currentSong.artist : 'Vs Music';
+      document.getElementById('carPlayBtn').innerText = audio.paused ? '▶' : '⏸';
     }
-
     function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
     function closeAdminModal() { document.getElementById('adminModal').classList.remove('open'); }
 
-    // Real Web Audio API Equalizer + Beat Visualizer (safe fallback if CORS blocks)
-    const EQ_MODES = ['Normal', 'Bass Boost', 'Vocal', 'Treble'];
-    let eqIdx = 0;
+    const EQ_MODES = ['Normal', 'Bass Boost', 'Vocal', 'Treble']; let eqIdx = 0;
     let audioCtx = null, bassFilter = null, trebleFilter = null, analyser = null, dataArr = null, vizStarted = false;
-
     function initAudioFX() {
-      // Only attach Web Audio API graph on local/offline blob URLs to prevent browser CORS muting online streams
-      if (!currentSong || !currentSong.isOffline) {
-        drawVisualizer();
-        return;
-      }
-      if (vizStarted) return;
-      vizStarted = true;
+      if (!currentSong || !currentSong.isOffline) { drawVisualizer(); return; }
+      if (vizStarted) return; vizStarted = true;
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; audioCtx = new AC();
         const src = audioCtx.createMediaElementSource(audio);
-        bassFilter = audioCtx.createBiquadFilter();
-        bassFilter.type = 'lowshelf'; bassFilter.frequency.value = 180; bassFilter.gain.value = 0;
-        trebleFilter = audioCtx.createBiquadFilter();
-        trebleFilter.type = 'highshelf'; trebleFilter.frequency.value = 3500; trebleFilter.gain.value = 0;
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64;
-        dataArr = new Uint8Array(analyser.frequencyBinCount);
-        src.connect(bassFilter);
-        bassFilter.connect(trebleFilter);
-        trebleFilter.connect(analyser);
-        analyser.connect(audioCtx.destination);
+        bassFilter = audioCtx.createBiquadFilter(); bassFilter.type = 'lowshelf'; bassFilter.frequency.value = 180;
+        trebleFilter = audioCtx.createBiquadFilter(); trebleFilter.type = 'highshelf'; trebleFilter.frequency.value = 3500;
+        analyser = audioCtx.createAnalyser(); analyser.fftSize = 64; dataArr = new Uint8Array(analyser.frequencyBinCount);
+        src.connect(bassFilter); bassFilter.connect(trebleFilter); trebleFilter.connect(analyser); analyser.connect(audioCtx.destination);
       } catch (e) {}
       drawVisualizer();
     }
-
     function applyEQ(mode) {
       if (!bassFilter || !trebleFilter) return;
       if (mode === 'Normal') { bassFilter.gain.value = 0; trebleFilter.gain.value = 0; }
@@ -1763,311 +1450,116 @@ overflow-x: hidden;
       else if (mode === 'Vocal') { bassFilter.gain.value = -3; trebleFilter.gain.value = 5; }
       else if (mode === 'Treble') { bassFilter.gain.value = 0; trebleFilter.gain.value = 9; }
     }
+    function cycleEQ() { initAudioFX(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); eqIdx = (eqIdx + 1) % EQ_MODES.length; applyEQ(EQ_MODES[eqIdx]); document.getElementById('eqBtn').innerText = '🎚 EQ: ' + EQ_MODES[eqIdx]; showToast('🎚 EQ: ' + EQ_MODES[eqIdx]); }
 
-    function cycleEQ() {
-      initAudioFX();
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      eqIdx = (eqIdx + 1) % EQ_MODES.length;
-      const mode = EQ_MODES[eqIdx];
-      applyEQ(mode);
-      const b = document.getElementById('eqBtn');
-      if (b) b.innerText = '🎚 EQ: ' + mode;
-      if (!currentSong || !currentSong.isOffline) {
-        showToast('🎚 EQ: ' + mode + ' (Full Bass Boost works on Offline MP3)');
-      } else {
-        showToast('🎚 Real EQ: ' + mode);
-      }
-    }
-
+    let vizRunning = false;
     function drawVisualizer() {
-      const canvas = document.getElementById('liveVisualizer');
-      if (!canvas) return;
+      if (vizRunning) return; const canvas = document.getElementById('liveVisualizer'); if (!canvas) return; vizRunning = true;
       const ctx = canvas.getContext('2d');
       function loop() {
         requestAnimationFrame(loop);
+        if (!document.getElementById('fullPlayer').classList.contains('open')) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const bars = 28;
-        const gap = 3;
-        const bw = (canvas.width - gap * bars) / bars;
-        const isPlaying = !audio.paused;
+        const bars = 24, gap = 3, bw = (canvas.width - gap * bars) / bars, isPlaying = !audio.paused;
         for (let i = 0; i < bars; i++) {
           let h = 4;
-          if (isPlaying) {
-            if (analyser && dataArr) {
-              analyser.getByteFrequencyData(dataArr);
-              const val = dataArr[i % dataArr.length] || 0;
-              h = Math.max(4, (val / 255) * (canvas.height - 4));
-            } else {
-              h = 6 + Math.abs(Math.sin(Date.now() * 0.006 + i * 0.5)) * 28;
-            }
-          }
-          const x = i * (bw + gap);
-          const y = (canvas.height - h) / 2;
-          const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-          grad.addColorStop(0, '#ffd166');
-          grad.addColorStop(0.5, '#1ed760');
-          grad.addColorStop(1, '#38bdf8');
-          ctx.fillStyle = grad;
-          ctx.fillRect(x, y, bw, h);
+          if (isPlaying) { if (analyser && dataArr) { analyser.getByteFrequencyData(dataArr); h = Math.max(4, ((dataArr[i % dataArr.length] || 0) / 255) * (canvas.height - 4)); } else { h = 6 + Math.abs(Math.sin(Date.now() * 0.006 + i * 0.5)) * 28; } }
+          ctx.fillStyle = i % 3 === 0 ? '#ffd166' : (i % 2 === 0 ? '#1ed760' : '#38bdf8');
+          ctx.fillRect(i * (bw + gap), (canvas.height - h) / 2, bw, h);
         }
       }
       loop();
     }
 
-    // Up Next Queue Panel
     function toggleQueuePanel() {
-      const p = document.getElementById('queuePanel');
-      if (!p) return;
-      p.classList.toggle('hidden');
+      const p = document.getElementById('queuePanel'); if (!p) return; p.classList.toggle('hidden');
       if (!p.classList.contains('hidden')) {
-        p.innerHTML = currentQueue.slice(currentIndex + 1, currentIndex + 11).map((s, offset) => `
-          <div onclick="currentIndex=${currentIndex + 1 + offset};currentSong=currentQueue[currentIndex];playSong(currentSong);toggleQueuePanel();" style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px;cursor:pointer;display:flex;justify-content:space-between;">
-            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%;">${escapeHtml(s.title)}</span>
-            <span style="color:var(--accent);">▶</span>
-          </div>
-        `).join('') || '<div style="padding:8px;font-size:12px;color:var(--muted);text-align:center;">Queue mein aage koi gaana nahi hai</div>';
+        p.innerHTML = currentQueue.slice(currentIndex + 1, currentIndex + 11).map((s, offset) => `<div onclick="currentIndex=${currentIndex + 1 + offset};currentSong=currentQueue[currentIndex];playSong(currentSong);toggleQueuePanel();" style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px;cursor:pointer;display:flex;justify-content:space-between;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%;">${escapeHtml(s.title)}</span><span style="color:var(--accent);">▶</span></div>`).join('') || '<div style="padding:8px;font-size:12px;color:var(--muted);text-align:center;">Queue khali hai</div>';
       }
     }
 
-    // --- v15 Extra Features ---
     const THEMES = [
-      { name: 'Emerald', accent: '#1ed760', bg: 'radial-gradient(circle at 10% 15%, rgba(30,215,96,0.35) 0%, transparent 38%), radial-gradient(circle at 90% 12%, rgba(236,72,153,0.32) 0%, transparent 38%), radial-gradient(circle at 80% 65%, rgba(56,189,248,0.28) 0%, transparent 40%), radial-gradient(circle at 18% 82%, rgba(255,209,102,0.24) 0%, transparent 42%), #06080d' },
-      { name: 'Ocean', accent: '#38bdf8', bg: 'radial-gradient(circle at 15% 15%, rgba(56,189,248,0.4) 0%, transparent 40%), radial-gradient(circle at 85% 20%, rgba(99,102,241,0.35) 0%, transparent 42%), radial-gradient(circle at 50% 85%, rgba(45,212,191,0.25) 0%, transparent 45%), #050a14' },
-      { name: 'Neon Purple', accent: '#c084fc', bg: 'radial-gradient(circle at 12% 15%, rgba(192,132,252,0.4) 0%, transparent 40%), radial-gradient(circle at 88% 18%, rgba(244,63,94,0.32) 0%, transparent 42%), radial-gradient(circle at 50% 88%, rgba(56,189,248,0.22) 0%, transparent 45%), #090512' },
-      { name: 'Sunset Gold', accent: '#fbbf24', bg: 'radial-gradient(circle at 12% 15%, rgba(251,191,36,0.35) 0%, transparent 40%), radial-gradient(circle at 88% 15%, rgba(239,68,68,0.32) 0%, transparent 42%), radial-gradient(circle at 50% 85%, rgba(236,72,153,0.22) 0%, transparent 45%), #120906' }
+      { name: 'Emerald', accent: '#1ed760', bg: 'radial-gradient(circle at 10% 15%, rgba(30,215,96,0.24) 0%, transparent 40%), radial-gradient(circle at 90% 12%, rgba(236,72,153,0.22) 0%, transparent 40%), #06080d' },
+      { name: 'Ocean', accent: '#38bdf8', bg: 'radial-gradient(circle at 15% 15%, rgba(56,189,248,0.28) 0%, transparent 40%), radial-gradient(circle at 85% 20%, rgba(99,102,241,0.24) 0%, transparent 42%), #050a14' },
+      { name: 'Neon Purple', accent: '#c084fc', bg: 'radial-gradient(circle at 12% 15%, rgba(192,132,252,0.28) 0%, transparent 40%), radial-gradient(circle at 88% 18%, rgba(244,63,94,0.22) 0%, transparent 42%), #090512' },
+      { name: 'Sunset Gold', accent: '#fbbf24', bg: 'radial-gradient(circle at 12% 15%, rgba(251,191,36,0.26) 0%, transparent 40%), radial-gradient(circle at 88% 15%, rgba(239,68,68,0.22) 0%, transparent 42%), #120906' }
     ];
     let themeIdx = parseInt(localStorage.getItem('vsMusicThemeIdx') || '0', 10) || 0;
-    function applyTheme(idx) {
-      const t = THEMES[idx % THEMES.length];
-      document.documentElement.style.setProperty('--accent', t.accent);
-      document.body.style.background = t.bg;
-      document.body.style.backgroundAttachment = 'fixed';
-    }
-    function cycleTheme() {
-      themeIdx = (themeIdx + 1) % THEMES.length;
-      localStorage.setItem('vsMusicThemeIdx', String(themeIdx));
-      applyTheme(themeIdx);
-      showToast('🎨 Theme: ' + THEMES[themeIdx].name);
-    }
+    function applyTheme(idx) { const t = THEMES[idx % THEMES.length]; document.documentElement.style.setProperty('--accent', t.accent); document.body.style.background = t.bg; }
+    function cycleTheme() { themeIdx = (themeIdx + 1) % THEMES.length; localStorage.setItem('vsMusicThemeIdx', String(themeIdx)); applyTheme(themeIdx); showToast('🎨 Theme: ' + THEMES[themeIdx].name); }
 
     let fpSlideIdx = 0;
     function setFpSlide(idx) {
-      fpSlideIdx = idx;
-      const slides = document.getElementById('fpSlides');
-      if (slides) slides.style.transform = `translateX(-${idx * 50}%)`;
-      const d0 = document.getElementById('dotArt');
-      const d1 = document.getElementById('dotLyrics');
-      if (d0) d0.classList.toggle('active', idx === 0);
-      if (d1) d1.classList.toggle('active', idx === 1);
+      fpSlideIdx = idx; const slides = document.getElementById('fpSlides'); if (slides) slides.style.transform = `translateX(-${idx * 50}%)`;
+      document.getElementById('dotArt').classList.toggle('active', idx === 0);
+      document.getElementById('dotLyrics').classList.toggle('active', idx === 1);
       if (idx === 1 && currentSong) fetchLyricsForSong(currentSong);
     }
 
     let lastLyricsId = null;
     async function fetchLyricsForSong(song) {
-      const box = document.getElementById('fpLyricsText');
-      if (!box || !song) return;
+      const box = document.getElementById('fpLyricsText'); if (!box || !song) return;
       if (lastLyricsId === song.id && box.dataset.loaded === '1') return;
-      lastLyricsId = song.id;
-      box.dataset.loaded = '0';
-      box.innerHTML = '🎵 Lyrics load ho rahe hain...';
-      const cleanTitle = (song.title || '').split('(')[0].split('[')[0].split('-')[0].trim();
-      const cleanArtist = (song.artist || '').split(',')[0].trim();
-
-      // 1) Try lrclib.net (fast, free, Bollywood + English)
-      try {
-        const res = await fetch(`https://lrclib.net/api/get?track_name=${encodeURIComponent(cleanTitle)}&artist_name=${encodeURIComponent(cleanArtist)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const text = data.plainLyrics || (data.syncedLyrics ? data.syncedLyrics.replace(/\[\d+:\d+\.\d+\]/g, '') : '');
-          if (text && text.trim()) {
-            box.innerText = text.trim();
-            box.dataset.loaded = '1';
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // 2) Fallback: lyrics.ovh
-      try {
-        const res = await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(cleanArtist)}/${encodeURIComponent(cleanTitle)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.lyrics && data.lyrics.trim()) {
-            box.innerText = data.lyrics.trim();
-            box.dataset.loaded = '1';
-            return;
-          }
-        }
-      } catch (e) {}
-
-      const q = encodeURIComponent(cleanTitle + ' ' + cleanArtist + ' lyrics');
-      box.innerHTML = `Is gaane ke lyrics app mein nahi mile.<br><br><button type="button" onclick="window.open('https://www.google.com/search?q=${q}','_blank')" class="dl-btn" style="background:var(--accent);color:#000;border-color:var(--accent);padding:8px 14px;">Google par Lyrics dekhein ↗</button>`;
+      lastLyricsId = song.id; box.dataset.loaded = '0'; box.innerHTML = '🎵 Lyrics load ho rahe hain...';
+      const cleanTitle = (song.title || '').split('(')[0].split('[')[0].split('-')[0].trim(), cleanArtist = (song.artist || '').split(',')[0].trim();
+      try { const res = await fetch(`https://lrclib.net/api/get?track_name=${encodeURIComponent(cleanTitle)}&artist_name=${encodeURIComponent(cleanArtist)}`); if (res.ok) { const data = await res.json(); const text = data.plainLyrics || (data.syncedLyrics ? data.syncedLyrics.replace(/\[\d+:\d+\.\d+\]/g, '') : ''); if (text && text.trim()) { box.innerText = text.trim(); box.dataset.loaded = '1'; return; } } } catch (e) {}
+      try { const res = await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(cleanArtist)}/${encodeURIComponent(cleanTitle)}`); if (res.ok) { const data = await res.json(); if (data.lyrics && data.lyrics.trim()) { box.innerText = data.lyrics.trim(); box.dataset.loaded = '1'; return; } } } catch (e) {}
+      box.innerHTML = `Lyrics nahi mile.<br><br><button type="button" onclick="window.open('https://www.google.com/search?q=${encodeURIComponent(cleanTitle + ' ' + cleanArtist + ' lyrics')}','_blank')" class="dl-btn" style="background:var(--accent);color:#000;padding:8px 14px;">Google par dekhein ↗</button>`;
     }
+    function openLyrics() { if (!currentSong) { showToast('Pehle koi gaana play karein.'); return; } setFpSlide(fpSlideIdx === 1 ? 0 : 1); }
 
-    function openLyrics() {
-      if (!currentSong) { showToast('Pehle koi gaana play karein.'); return; }
-      setFpSlide(fpSlideIdx === 1 ? 0 : 1);
-    }
-
-    // Touch swipe left/right on full-player stage to switch Cover <-> Lyrics
     (function initFpSwipe() {
-      const stage = document.getElementById('fpStage');
-      if (!stage) return;
-      let startX = 0;
+      const stage = document.getElementById('fpStage'); if (!stage) return; let startX = 0;
       stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      stage.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (dx < -45) setFpSlide(1);
-        else if (dx > 45) setFpSlide(0);
-      }, { passive: true });
+      stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - startX; if (dx < -45) setFpSlide(1); else if (dx > 45) setFpSlide(0); }, { passive: true });
     })();
 
-    function skipBy(sec) {
-      if (!audio.src || isNaN(audio.currentTime)) return;
-      audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + sec));
-      showToast((sec > 0 ? '+' : '') + sec + 's');
-    }
-
+    function skipBy(sec) { if (!audio.src || isNaN(audio.currentTime)) return; audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + sec)); showToast((sec > 0 ? '+' : '') + sec + 's'); }
     function addSongToPlaylistByIndex(i) {
-      const song = onlineTracks[i];
-      if (!song) return;
-      const names = Object.keys(customPlaylists);
-      if (!names.length) {
-        const created = prompt('Pehle ek playlist ka naam likhein (e.g. Party, Sad, Gym):');
-        if (!created || !created.trim()) return;
-        customPlaylists[created.trim()] = [song];
-        localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists));
-        showToast('Saved in playlist: ' + created.trim());
-        return;
-      }
-      const pick = prompt('Playlist ka naam likhein:\nAvailable: ' + names.join(', '));
-      if (!pick || !pick.trim()) return;
-      const key = pick.trim();
-      if (!customPlaylists[key]) customPlaylists[key] = [];
-      if (!customPlaylists[key].some(s => s.id === song.id)) {
-        customPlaylists[key].push(song);
-        localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists));
-        showToast('✅ Added to ' + key);
-      } else {
-        showToast('Ye song pehle se ' + key + ' mein hai');
-      }
+      const song = onlineTracks[i]; if (!song) return; const names = Object.keys(customPlaylists);
+      const pick = prompt(names.length ? 'Playlist naam:\nAvailable: ' + names.join(', ') : 'Nayi playlist ka naam likhein:');
+      if (!pick || !pick.trim()) return; const key = pick.trim(); customPlaylists[key] = customPlaylists[key] || [];
+      if (!customPlaylists[key].some(s => s.id === song.id)) { customPlaylists[key].push(song); localStorage.setItem('vsMusicPlaylists', JSON.stringify(customPlaylists)); showToast('✅ Added to ' + key); }
     }
 
     let searchHistory = JSON.parse(localStorage.getItem('vsMusicSearchHist') || '[]');
-    function addSearchHistory(q) {
-      if (!q) return;
-      searchHistory = [q, ...searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8);
-      localStorage.setItem('vsMusicSearchHist', JSON.stringify(searchHistory));
-      renderSearchHistory();
-    }
+    function addSearchHistory(q) { if (!q) return; searchHistory = [q, ...searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8); localStorage.setItem('vsMusicSearchHist', JSON.stringify(searchHistory)); renderSearchHistory(); }
     function renderSearchHistory() {
-      const row = document.getElementById('searchHistoryRow');
-      if (!row) return;
-      if (!searchHistory.length) { row.classList.add('hidden'); return; }
+      const row = document.getElementById('searchHistoryRow'); if (!row) return;
+            if (!searchHistory.length) { row.classList.add('hidden'); return; }
       row.classList.remove('hidden');
-      row.innerHTML = searchHistory.map(q =>
-        `<button type="button" onclick="document.getElementById('searchInput').value='${escapeHtml(q)}';doSearch();" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:11px;padding:3px 10px;border-radius:12px;white-space:nowrap;cursor:pointer;">↺ ${escapeHtml(q)}</button>`
-      ).join('');
+      row.innerHTML = searchHistory.map(q => `<button type="button" onclick="document.getElementById('searchInput').value='${escapeHtml(q)}';doSearch();" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:11px;padding:3px 10px;border-radius:12px;white-space:nowrap;cursor:pointer;flex-shrink:0;">↺ ${escapeHtml(q)}</button>`).join('');
     }
-
-    function toggleShuffle() {
-      isShuffle = !isShuffle;
-      document.getElementById('shuffleBtn').style.color = isShuffle ? 'var(--accent)' : 'var(--muted)';
-    }
-    function toggleRepeat() {
-      isRepeat = !isRepeat;
-      document.getElementById('repeatBtn').style.color = isRepeat ? 'var(--accent)' : 'var(--muted)';
-    }
-
-    function formatTime(sec) {
-      if (!sec || isNaN(sec)) return '0:00';
-      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
+    function toggleShuffle() { isShuffle = !isShuffle; document.getElementById('shuffleBtn').style.color = isShuffle ? 'var(--accent)' : 'var(--muted)'; }
+    function toggleRepeat() { isRepeat = !isRepeat; document.getElementById('repeatBtn').style.color = isRepeat ? 'var(--accent)' : 'var(--muted)'; }
+    function formatTime(sec) { if (!sec || isNaN(sec)) return '0:00'; const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
     function seekTo(val) { if (audio.duration) audio.currentTime = (val / 100) * audio.duration; }
 
     audio.addEventListener('timeupdate', () => {
       if (!audio.duration) return;
-      if (abA !== null && abB !== null && audio.currentTime >= abB) { audio.currentTime = abA; }
+      if (abA !== null && abB !== null && audio.currentTime >= abB) audio.currentTime = abA;
       const pct = (audio.currentTime / audio.duration) * 100;
-      document.getElementById('seekBar').value = pct;
-      document.getElementById('miniFill').style.width = pct + '%';
-      document.getElementById('curTime').innerText = formatTime(audio.currentTime);
-      document.getElementById('durTime').innerText = formatTime(audio.duration);
+      document.getElementById('seekBar').value = pct; document.getElementById('miniFill').style.width = pct + '%';
+      document.getElementById('curTime').innerText = formatTime(audio.currentTime); document.getElementById('durTime').innerText = formatTime(audio.duration);
     });
     audio.addEventListener('ended', () => { if (isRepeat) { audio.currentTime = 0; audio.play(); } else nextSong(); });
 
-    function doSearch() {
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) return;
-      switchTab('online');
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      addSearchHistory(q);
-      searchAllSongs(q);
-    }
+    function doSearch() { const q = document.getElementById('searchInput').value.trim(); if (!q) return; switchTab('online'); document.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); addSearchHistory(q); searchAllSongs(q); }
     document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
     document.getElementById('dmSearchInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchDailymotionVideos(); });
-
-    function selectChip(btn, query) {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      searchAllSongs(query);
-    }
+    function selectChip(btn, query) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); searchAllSongs(query); }
 
     const MOVIES_DATA = {
-      bollywood: [
-        { title: 'Hera Pheri', info: 'Comedy • Bollywood Classic' },
-        { title: 'Bhagam Bhag', info: 'Comedy • Akshay Kumar' },
-        { title: 'Phir Hera Pheri', info: 'Comedy • Bollywood' },
-        { title: 'Nayak The Real Hero', info: 'Action • Anil Kapoor' },
-        { title: 'Ghatak', info: 'Action • Sunny Deol' },
-        { title: 'Welcome', info: 'Comedy • Bollywood' }
-      ],
-      south: [
-        { title: 'KGF Chapter 1 Hindi Dubbed', info: 'Action • Yash' },
-        { title: 'Pushpa The Rise Hindi Dubbed', info: 'Action • Allu Arjun' },
-        { title: 'Sarrainodu Hindi Dubbed', info: 'Action • Allu Arjun' },
-        { title: 'Magadheera Hindi Dubbed', info: 'Action • Ram Charan' },
-        { title: 'Baahubali Hindi Dubbed', info: 'Epic • Prabhas' },
-        { title: 'Surya The Soldier Hindi Dubbed', info: 'Action • Allu Arjun' }
-      ],
-      old: [
-        { title: 'Sholay Full Movie', info: 'Classic • 1975' },
-        { title: 'Karan Arjun Full Movie', info: 'Action • 1995' },
-        { title: 'Dilwale Dulhania Le Jayenge', info: 'Romance • 1995' },
-        { title: 'Andaaz Apna Apna', info: 'Comedy • 1994' }
-      ]
+      bollywood: [{ title: 'Hera Pheri', info: 'Comedy • Bollywood' }, { title: 'Bhagam Bhag', info: 'Comedy • Akshay Kumar' }, { title: 'Phir Hera Pheri', info: 'Comedy • Bollywood' }, { title: 'Nayak The Real Hero', info: 'Action • Anil Kapoor' }, { title: 'Ghatak', info: 'Action • Sunny Deol' }, { title: 'Welcome', info: 'Comedy • Bollywood' }],
+      south: [{ title: 'KGF Chapter 1 Hindi Dubbed', info: 'Action • Yash' }, { title: 'Pushpa The Rise Hindi Dubbed', info: 'Action • Allu Arjun' }, { title: 'Sarrainodu Hindi Dubbed', info: 'Action • Allu Arjun' }, { title: 'Magadheera Hindi Dubbed', info: 'Action • Ram Charan' }, { title: 'Baahubali Hindi Dubbed', info: 'Epic • Prabhas' }, { title: 'Surya The Soldier Hindi Dubbed', info: 'Action • Allu Arjun' }],
+      old: [{ title: 'Sholay Full Movie', info: 'Classic • 1975' }, { title: 'Karan Arjun Full Movie', info: 'Action • 1995' }, { title: 'Dilwale Dulhania Le Jayenge', info: 'Romance • 1995' }, { title: 'Andaaz Apna Apna', info: 'Comedy • 1994' }]
     };
 
     function renderMovies(cat, btn) {
-      if (btn) {
-        btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-      }
-      const list = MOVIES_DATA[cat] || MOVIES_DATA.bollywood;
-      const el = document.getElementById('moviesList');
-      el.innerHTML = list.map(m => {
-        const q = encodeURIComponent(m.title + ' full movie hindi');
-        return `
-          <div class="song-card" onclick="window.open('https://www.youtube.com/results?search_query=${q}', '_blank')">
-            <div style="width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🍿</div>
-            <div class="song-info">
-              <div class="song-title">${escapeHtml(m.title)}</div>
-              <div class="song-artist">${escapeHtml(m.info)}</div>
-            </div>
-            <div class="song-actions">
-              <button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Watch</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (btn) { btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); }
+      document.getElementById('moviesList').innerHTML = (MOVIES_DATA[cat] || MOVIES_DATA.bollywood).map(m => `<div class="song-card" onclick="window.open('https://www.youtube.com/results?search_query=${encodeURIComponent(m.title + ' full movie hindi')}', '_blank')"><div style="width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,#9b1d26,#1b2d22);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🍿</div><div class="song-info"><div class="song-title">${escapeHtml(m.title)}</div><div class="song-artist">${escapeHtml(m.info)}</div></div><div class="song-actions"><button class="dl-btn" style="background:#e63946;border-color:#e63946;color:#fff;">▶ Watch</button></div></div>`).join('');
     }
-
-    function searchMovieYT() {
-      const q = document.getElementById('movieSearchInput').value.trim();
-      if (!q) return;
-      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' full movie hindi dubbed'), '_blank');
-    }
+    function searchMovieYT() { const q = document.getElementById('movieSearchInput').value.trim(); if (q) window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' full movie hindi dubbed'), '_blank'); }
 
     function switchTab(tab) {
       document.getElementById('onlineView').classList.toggle('hidden', tab !== 'online');
@@ -2081,20 +1573,13 @@ overflow-x: hidden;
       if (tab === 'video') { renderVideoList(); if (!document.getElementById('dmVideoList').innerHTML.trim()) searchDailymotionVideos('Arijit Singh video song'); }
       if (tab === 'movies') renderMovies('bollywood');
     }
-
     function openFullPlayer() { document.getElementById('fullPlayer').classList.add('open'); }
     function closeFullPlayer() { document.getElementById('fullPlayer').classList.remove('open'); }
 
-    // Service Worker Registration for Offline App Loading & PWA Install
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(() => {
-          console.log('Vs Music SW registered');
-        }).catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
 
-    // Init
     openDB().then(loadOfflineSongs);
     applyTheme(themeIdx);
     renderSearchHistory();
