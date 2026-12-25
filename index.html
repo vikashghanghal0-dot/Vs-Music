@@ -1631,5 +1631,15 @@
       }
     });
   </script>
+  <script>
+  fetch('version.json')
+    .then(response => response.json())
+    .then(data => {
+      console.log('Live version:', data.version);
+      // यहाँ अपडेट लॉजिक लिख सकते हैं
+    })
+    .catch(error => console.error('Error:', error));
+  </script>
+  
 </body>
 </html>
