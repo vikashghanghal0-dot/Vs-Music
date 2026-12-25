@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mera Voice Assistant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at center, #111827, #020617);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .header h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+    .header p { font-size: 0.9rem; color: #94a3b8; margin-top: 6px; }
+    .orb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    #orb {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #6366f1, #a855f7);
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #orb.listening {
+      transform: scale(1.1);
+      box-shadow: 0 0 65px rgba(56, 189, 248, 0.95);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1.08); }
+      50% { transform: scale(1.16); }
+    }
+    #status { font-size: 1rem; color: #38bdf8; min-height: 24px; }
+    .box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .box span { color: #94a3b8; display: block; font-size: 0.8rem; margin-bottom: 4px; }
+    .contacts {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row { display: flex; gap: 8px; }
+    input, select, button.small {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+    input { flex: 1; min-width: 0; }
+    button.small { background: #2563eb; border: none; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>✨ Mera Voice Assistant</h1>
+    <p>Boliye: "WhatsApp khol", "YouTube khol", "Mummy ko call kar"</p>
+  </div>
+
+  <div class="orb-wrap">
+    <button id="orb">Tap karke bolein</button>
+    <div id="status">Taiyaar hoon...</div>
+    <div class="box">
+      <span>Aapne kaha:</span>
+      <div id="heard">—</div>
+      <span style="margin-top:10px;">Assistant:</span>
+      <div id="reply">—</div>
+    </div>
+  </div>
+
+  <div class="contacts">
+    <div class="row">
+      <select id="lang">
+        <option value="hi-IN">Hindi (hi-IN)</option>
+        <option value="en-IN">English (en-IN)</option>
+      </select>
+      <button class="small" id="saveHint" onclick="alert('Neeche naam aur number save karke \"[Naam] ko call kar\" bolein.')">Kaise call karein?</button>
+    </div>
+    <div class="row">
+      <input id="cName" placeholder="Naam (jaise: Mummy)" />
+      <input id="cNum" placeholder="Phone number" type="tel" />
+      <button class="small" onclick="saveContact()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    const orb = document.getElementById('orb');
+    const statusEl = document.getElementById('status');
+    const heardEl = document.getElementById('heard');
+    const replyEl = document.getElementById('reply');
+    const langEl = document.getElementById('lang');
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let contacts = JSON.parse(localStorage.getItem('va_contacts') || '{}');
+
+    function speak(text) {
+      replyEl.textContent = text;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langEl.value;
+      u.rate = 1;
+      window.speechSynthesis.speak(u);
+    }
+
+    function saveContact() {
+      const name = document.getElementById('cName').value.trim().toLowerCase();
+      const num = document.getElementById('cNum').value.trim().replace(/\s+/g, '');
+      if (!name || !num) return alert('Naam aur number dono daalein.');
+      contacts[name] = num;
+      localStorage.setItem('va_contacts', JSON.stringify(contacts));
+      document.getElementById('cName').value = '';
+      document.getElementById('cNum').value = '';
+      speak(`${name} ka number save ho gaya hai.`);
+    }
+
+    function runCommand(rawText) {
+      const text = rawText.toLowerCase().trim();
+      heardEl.textContent = rawText;
+
+      if (text.includes('whatsapp') || text.includes('व्हाट्सएप')) {
+        speak('WhatsApp khol raha hoon.');
+        window.location.href = 'whatsapp://';
+        setTimeout(() => { window.open('https://web.whatsapp.com', '_blank'); }, 1200);
+        return;
+      }
+
+      if (text.includes('youtube') || text.includes('यूट्यूब')) {
+        speak('YouTube khol raha hoon.');
+        window.location.href = 'youtube://';
+        setTimeout(() => { window.open('https://m.youtube.com', '_blank'); }, 1200);
+        return;
+      }
+
+      if (text.includes('instagram') || text.includes('इंस्टाग्राम')) {
+        speak('Instagram khol raha hoon.');
+        window.location.href = 'instagram://';
+        setTimeout(() => { window.open('https://instagram.com', '_blank'); }, 1200);
+        return;
+      }
+
+      if (text.includes('call') || text.includes('कॉल') || text.includes('phone')) {
+        for (const [name, num] of Object.entries(contacts)) {
+          if (text.includes(name)) {
+            speak(`${name} ko call laga raha hoon.`);
+            window.location.href = `tel:${num}`;
+            return;
+          }
+        }
+        const digits = text.replace(/\D/g, '');
+        if (digits.length >= 10) {
+          speak('Call laga raha hoon.');
+          window.location.href = `tel:${digits}`;
+          return;
+        }
+        speak('Yeh naam save nahi hai. Neeche contacts mein naam aur number save karein.');
+        return;
+      }
+
+      if (text.includes('time') || text.includes('samay') || text.includes('समय') || text.includes('बजे')) {
+        const now = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+        speak(`Abhi ${now} baje hain.`);
+        return;
+      }
+
+      if (text.includes('search') || text.includes('खोजो') || text.includes('google')) {
+        const q = text.replace(/google|search|खोजो/g, '').trim();
+        speak(`${q} Google par search kar raha hoon.`);
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank');
+        return;
+      }
+
+      if (text.includes('hello') || text.includes('hi') || text.includes('नमस्ते')) {
+        speak('Namaste! Bataiye main aapki kya madad karoon?');
+        return;
+      }
+
+      speak(`Aapne kaha: ${rawText}. Agar kuch search karna hai to "search" bolkar bolein.`);
+    }
+
+    if (!SpeechRecognition) {
+      statusEl.textContent = 'Aapke browser mein voice recognition support nahi hai. Chrome ya Safari use karein.';
+    } else {
+      recognition = new SpeechRecognition();
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        orb.classList.add('listening');
+        statusEl.textContent = 'Sun raha hoon...';
+        orb.textContent = 'Sun raha hoon';
+      };
+
+      recognition.onend = () => {
+        orb.classList.remove('listening');
+        statusEl.textContent = 'Taiyaar hoon...';
+        orb.textContent = 'Tap karke bolein';
+      };
+
+      recognition.onerror = (e) => {
+        statusEl.textContent = 'Error: ' + e.error + ' (Mic permission check karein)';
+      };
+
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        runCommand(transcript);
+      };
+
+      orb.addEventListener('click', () => {
+        try {
+          recognition.lang = langEl.value;
+          recognition.start();
+        } catch (err) {
+          recognition.stop();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
